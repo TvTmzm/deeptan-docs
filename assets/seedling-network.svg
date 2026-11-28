@@ -1,0 +1,323 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 308" width="550" height="308" role="img" aria-labelledby="title desc">
+  <title id="title">An Arabidopsis seedling co-detection graph</title>
+  <desc id="desc">Illustration derived from positive correlations of gene detection across seedling nuclei. Colours distinguish the populations used to select features. This is a descriptive input-data view.</desc>
+  <g id="coordinate-marks" stroke="#76A99E" stroke-width="0.7" opacity=".48">
+    <path d="M20 22h8 M24 18v8" />
+    <path d="M522 22h8 M526 18v8" />
+    <path d="M20 285h8 M24 281v8" />
+    <path d="M522 285h8 M526 281v8" />
+  </g>
+  <g id="positive-co-detection-edges">
+    <line id="edge-0-1" x1="91.96" y1="152.79" x2="144.04" y2="137.25" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-0-6" x1="91.96" y1="152.79" x2="155.29" y2="121.82" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-0-7" x1="91.96" y1="152.79" x2="174.04" y2="136.71" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-0-11" x1="91.96" y1="152.79" x2="157.38" y2="155.51" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-1-2" x1="144.04" y1="137.25" x2="105.58" y2="133.54" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-1-3" x1="144.04" y1="137.25" x2="103.73" y2="111.53" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-1-4" x1="144.04" y1="137.25" x2="72.00" y2="126.85" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-1-5" x1="144.04" y1="137.25" x2="127.85" y2="95.32" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-1-6" x1="144.04" y1="137.25" x2="155.29" y2="121.82" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-1-7" x1="144.04" y1="137.25" x2="174.04" y2="136.71" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-1-8" x1="144.04" y1="137.25" x2="203.35" y2="119.92" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-1-9" x1="144.04" y1="137.25" x2="117.38" y2="166.70" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-1-10" x1="144.04" y1="137.25" x2="160.71" y2="92.55" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-1-11" x1="144.04" y1="137.25" x2="157.38" y2="155.51" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-1-41" x1="144.04" y1="137.25" x2="312.88" y2="165.05" stroke="#A9DAD0" opacity=".29" stroke-width="1.0" />
+    <line id="edge-1-43" x1="144.04" y1="137.25" x2="234.51" y2="152.42" stroke="#A9DAD0" opacity=".29" stroke-width="1.0" />
+    <line id="edge-2-6" x1="105.58" y1="133.54" x2="155.29" y2="121.82" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-2-7" x1="105.58" y1="133.54" x2="174.04" y2="136.71" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-2-11" x1="105.58" y1="133.54" x2="157.38" y2="155.51" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-3-4" x1="103.73" y1="111.53" x2="72.00" y2="126.85" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-3-6" x1="103.73" y1="111.53" x2="155.29" y2="121.82" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-3-7" x1="103.73" y1="111.53" x2="174.04" y2="136.71" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-3-11" x1="103.73" y1="111.53" x2="157.38" y2="155.51" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-4-6" x1="72.00" y1="126.85" x2="155.29" y2="121.82" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-4-11" x1="72.00" y1="126.85" x2="157.38" y2="155.51" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-5-6" x1="127.85" y1="95.32" x2="155.29" y2="121.82" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-5-7" x1="127.85" y1="95.32" x2="174.04" y2="136.71" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-5-8" x1="127.85" y1="95.32" x2="203.35" y2="119.92" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-6-7" x1="155.29" y1="121.82" x2="174.04" y2="136.71" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-6-8" x1="155.29" y1="121.82" x2="203.35" y2="119.92" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-6-9" x1="155.29" y1="121.82" x2="117.38" y2="166.70" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-6-10" x1="155.29" y1="121.82" x2="160.71" y2="92.55" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-6-11" x1="155.29" y1="121.82" x2="157.38" y2="155.51" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-6-41" x1="155.29" y1="121.82" x2="312.88" y2="165.05" stroke="#A9DAD0" opacity=".29" stroke-width="1.0" />
+    <line id="edge-6-43" x1="155.29" y1="121.82" x2="234.51" y2="152.42" stroke="#A9DAD0" opacity=".29" stroke-width="1.0" />
+    <line id="edge-7-8" x1="174.04" y1="136.71" x2="203.35" y2="119.92" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-7-9" x1="174.04" y1="136.71" x2="117.38" y2="166.70" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-7-10" x1="174.04" y1="136.71" x2="160.71" y2="92.55" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-7-11" x1="174.04" y1="136.71" x2="157.38" y2="155.51" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-7-41" x1="174.04" y1="136.71" x2="312.88" y2="165.05" stroke="#A9DAD0" opacity=".29" stroke-width="1.0" />
+    <line id="edge-7-43" x1="174.04" y1="136.71" x2="234.51" y2="152.42" stroke="#A9DAD0" opacity=".29" stroke-width="1.0" />
+    <line id="edge-8-10" x1="203.35" y1="119.92" x2="160.71" y2="92.55" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-8-11" x1="203.35" y1="119.92" x2="157.38" y2="155.51" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-8-39" x1="203.35" y1="119.92" x2="380.87" y2="171.34" stroke="#A9DAD0" opacity=".29" stroke-width="1.0" />
+    <line id="edge-9-11" x1="117.38" y1="166.70" x2="157.38" y2="155.51" stroke="#A9DAD0" opacity=".55" stroke-width="1.0" />
+    <line id="edge-11-41" x1="157.38" y1="155.51" x2="312.88" y2="165.05" stroke="#A9DAD0" opacity=".29" stroke-width="1.0" />
+    <line id="edge-11-43" x1="157.38" y1="155.51" x2="234.51" y2="152.42" stroke="#A9DAD0" opacity=".29" stroke-width="1.0" />
+    <line id="edge-12-13" x1="370.52" y1="58.05" x2="343.08" y2="112.76" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-12-14" x1="370.52" y1="58.05" x2="355.92" y2="80.16" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-12-15" x1="370.52" y1="58.05" x2="399.10" y2="93.21" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-12-16" x1="370.52" y1="58.05" x2="326.97" y2="46.00" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-12-17" x1="370.52" y1="58.05" x2="318.99" y2="69.94" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-12-19" x1="370.52" y1="58.05" x2="407.56" y2="69.22" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-13-14" x1="343.08" y1="112.76" x2="355.92" y2="80.16" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-13-15" x1="343.08" y1="112.76" x2="399.10" y2="93.21" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-13-17" x1="343.08" y1="112.76" x2="318.99" y2="69.94" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-13-18" x1="343.08" y1="112.76" x2="299.22" y2="98.46" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-13-19" x1="343.08" y1="112.76" x2="407.56" y2="69.22" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-13-28" x1="343.08" y1="112.76" x2="268.49" y2="211.57" stroke="#BAD999" opacity=".29" stroke-width="1.0" />
+    <line id="edge-13-32" x1="343.08" y1="112.76" x2="296.27" y2="208.32" stroke="#BAD999" opacity=".29" stroke-width="1.0" />
+    <line id="edge-14-15" x1="355.92" y1="80.16" x2="399.10" y2="93.21" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-14-16" x1="355.92" y1="80.16" x2="326.97" y2="46.00" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-14-17" x1="355.92" y1="80.16" x2="318.99" y2="69.94" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-14-18" x1="355.92" y1="80.16" x2="299.22" y2="98.46" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-14-19" x1="355.92" y1="80.16" x2="407.56" y2="69.22" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-15-19" x1="399.10" y1="93.21" x2="407.56" y2="69.22" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-16-17" x1="326.97" y1="46.00" x2="318.99" y2="69.94" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-16-18" x1="326.97" y1="46.00" x2="299.22" y2="98.46" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-18-26" x1="299.22" y1="98.46" x2="255.32" y2="187.47" stroke="#BAD999" opacity=".29" stroke-width="1.0" />
+    <line id="edge-20-21" x1="290.40" y1="140.47" x2="331.46" y2="134.84" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-20-22" x1="290.40" y1="140.47" x2="363.78" y2="139.85" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-20-24" x1="290.40" y1="140.47" x2="237.35" y2="205.62" stroke="#BAD999" opacity=".29" stroke-width="1.0" />
+    <line id="edge-20-31" x1="290.40" y1="140.47" x2="293.40" y2="188.89" stroke="#BAD999" opacity=".29" stroke-width="1.0" />
+    <line id="edge-20-34" x1="290.40" y1="140.47" x2="265.10" y2="165.71" stroke="#BAD999" opacity=".29" stroke-width="1.0" />
+    <line id="edge-21-22" x1="331.46" y1="134.84" x2="363.78" y2="139.85" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-21-23" x1="331.46" y1="134.84" x2="343.28" y2="173.90" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-21-34" x1="331.46" y1="134.84" x2="265.10" y2="165.71" stroke="#BAD999" opacity=".29" stroke-width="1.0" />
+    <line id="edge-21-44" x1="331.46" y1="134.84" x2="407.34" y2="159.22" stroke="#BAD999" opacity=".29" stroke-width="1.0" />
+    <line id="edge-22-23" x1="363.78" y1="139.85" x2="343.28" y2="173.90" stroke="#BAD999" opacity=".55" stroke-width="1.0" />
+    <line id="edge-22-31" x1="363.78" y1="139.85" x2="293.40" y2="188.89" stroke="#BAD999" opacity=".29" stroke-width="1.0" />
+    <line id="edge-22-44" x1="363.78" y1="139.85" x2="407.34" y2="159.22" stroke="#BAD999" opacity=".29" stroke-width="1.0" />
+    <line id="edge-23-25" x1="343.28" y1="173.90" x2="284.89" y2="231.45" stroke="#BAD999" opacity=".29" stroke-width="1.0" />
+    <line id="edge-23-27" x1="343.28" y1="173.90" x2="312.77" y2="222.16" stroke="#BAD999" opacity=".29" stroke-width="1.0" />
+    <line id="edge-23-31" x1="343.28" y1="173.90" x2="293.40" y2="188.89" stroke="#BAD999" opacity=".29" stroke-width="1.0" />
+    <line id="edge-23-42" x1="343.28" y1="173.90" x2="360.71" y2="216.27" stroke="#BAD999" opacity=".29" stroke-width="1.0" />
+    <line id="edge-23-44" x1="343.28" y1="173.90" x2="407.34" y2="159.22" stroke="#BAD999" opacity=".29" stroke-width="1.0" />
+    <line id="edge-24-25" x1="237.35" y1="205.62" x2="284.89" y2="231.45" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-24-26" x1="237.35" y1="205.62" x2="255.32" y2="187.47" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-24-27" x1="237.35" y1="205.62" x2="312.77" y2="222.16" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-24-28" x1="237.35" y1="205.62" x2="268.49" y2="211.57" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-24-29" x1="237.35" y1="205.62" x2="251.98" y2="236.88" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-24-31" x1="237.35" y1="205.62" x2="293.40" y2="188.89" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-24-32" x1="237.35" y1="205.62" x2="296.27" y2="208.32" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-24-33" x1="237.35" y1="205.62" x2="213.76" y2="227.81" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-25-26" x1="284.89" y1="231.45" x2="255.32" y2="187.47" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-25-27" x1="284.89" y1="231.45" x2="312.77" y2="222.16" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-25-28" x1="284.89" y1="231.45" x2="268.49" y2="211.57" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-25-29" x1="284.89" y1="231.45" x2="251.98" y2="236.88" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-25-30" x1="284.89" y1="231.45" x2="288.57" y2="258.94" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-25-31" x1="284.89" y1="231.45" x2="293.40" y2="188.89" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-25-32" x1="284.89" y1="231.45" x2="296.27" y2="208.32" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-25-33" x1="284.89" y1="231.45" x2="213.76" y2="227.81" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-25-35" x1="284.89" y1="231.45" x2="243.63" y2="259.00" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-25-42" x1="284.89" y1="231.45" x2="360.71" y2="216.27" stroke="#F0B891" opacity=".29" stroke-width="1.0" />
+    <line id="edge-25-46" x1="284.89" y1="231.45" x2="348.38" y2="241.68" stroke="#F0B891" opacity=".29" stroke-width="1.0" />
+    <line id="edge-26-27" x1="255.32" y1="187.47" x2="312.77" y2="222.16" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-26-29" x1="255.32" y1="187.47" x2="251.98" y2="236.88" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-26-31" x1="255.32" y1="187.47" x2="293.40" y2="188.89" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-26-32" x1="255.32" y1="187.47" x2="296.27" y2="208.32" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-27-31" x1="312.77" y1="222.16" x2="293.40" y2="188.89" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-28-29" x1="268.49" y1="211.57" x2="251.98" y2="236.88" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-28-30" x1="268.49" y1="211.57" x2="288.57" y2="258.94" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-28-31" x1="268.49" y1="211.57" x2="293.40" y2="188.89" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-28-33" x1="268.49" y1="211.57" x2="213.76" y2="227.81" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-28-34" x1="268.49" y1="211.57" x2="265.10" y2="165.71" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-28-35" x1="268.49" y1="211.57" x2="243.63" y2="259.00" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-28-46" x1="268.49" y1="211.57" x2="348.38" y2="241.68" stroke="#F0B891" opacity=".29" stroke-width="1.0" />
+    <line id="edge-29-30" x1="251.98" y1="236.88" x2="288.57" y2="258.94" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-29-42" x1="251.98" y1="236.88" x2="360.71" y2="216.27" stroke="#F0B891" opacity=".29" stroke-width="1.0" />
+    <line id="edge-30-32" x1="288.57" y1="258.94" x2="296.27" y2="208.32" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-30-35" x1="288.57" y1="258.94" x2="243.63" y2="259.00" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-30-46" x1="288.57" y1="258.94" x2="348.38" y2="241.68" stroke="#F0B891" opacity=".29" stroke-width="1.0" />
+    <line id="edge-31-33" x1="293.40" y1="188.89" x2="213.76" y2="227.81" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-31-34" x1="293.40" y1="188.89" x2="265.10" y2="165.71" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-31-42" x1="293.40" y1="188.89" x2="360.71" y2="216.27" stroke="#F0B891" opacity=".29" stroke-width="1.0" />
+    <line id="edge-32-35" x1="296.27" y1="208.32" x2="243.63" y2="259.00" stroke="#F0B891" opacity=".55" stroke-width="1.0" />
+    <line id="edge-32-46" x1="296.27" y1="208.32" x2="348.38" y2="241.68" stroke="#F0B891" opacity=".29" stroke-width="1.0" />
+    <line id="edge-36-37" x1="435.57" y1="183.21" x2="414.40" y2="197.78" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-36-39" x1="435.57" y1="183.21" x2="380.87" y2="171.34" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-36-40" x1="435.57" y1="183.21" x2="474.00" y2="196.20" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-36-41" x1="435.57" y1="183.21" x2="312.88" y2="165.05" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-36-45" x1="435.57" y1="183.21" x2="453.25" y2="163.56" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-36-47" x1="435.57" y1="183.21" x2="435.92" y2="217.92" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-37-39" x1="414.40" y1="197.78" x2="380.87" y2="171.34" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-37-40" x1="414.40" y1="197.78" x2="474.00" y2="196.20" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-37-41" x1="414.40" y1="197.78" x2="312.88" y2="165.05" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-37-45" x1="414.40" y1="197.78" x2="453.25" y2="163.56" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-37-47" x1="414.40" y1="197.78" x2="435.92" y2="217.92" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-38-39" x1="356.33" y1="194.88" x2="380.87" y2="171.34" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-38-41" x1="356.33" y1="194.88" x2="312.88" y2="165.05" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-38-43" x1="356.33" y1="194.88" x2="234.51" y2="152.42" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-38-46" x1="356.33" y1="194.88" x2="348.38" y2="241.68" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-39-40" x1="380.87" y1="171.34" x2="474.00" y2="196.20" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-39-41" x1="380.87" y1="171.34" x2="312.88" y2="165.05" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-40-45" x1="474.00" y1="196.20" x2="453.25" y2="163.56" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-40-47" x1="474.00" y1="196.20" x2="435.92" y2="217.92" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-41-45" x1="312.88" y1="165.05" x2="453.25" y2="163.56" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-41-47" x1="312.88" y1="165.05" x2="435.92" y2="217.92" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+    <line id="edge-42-44" x1="360.71" y1="216.27" x2="407.34" y2="159.22" stroke="#8FBFCB" opacity=".55" stroke-width="1.0" />
+  </g>
+  <g id="genes">
+    <circle id="gene-AT2G47730" cx="91.96" cy="152.79" r="4.08" fill="#A9DAD0" stroke="#173F3C" stroke-width=".95">
+      <title>AT2G47730 · seedling_Epidermal · detected in 2549 nuclei</title>
+    </circle>
+    <circle cx="144.04" cy="137.25" r="12.76" fill="none" stroke="#A9DAD0" opacity=".4" stroke-width=".7" />
+    <circle id="gene-AT5G40730" cx="144.04" cy="137.25" r="8.76" fill="#A9DAD0" stroke="#173F3C" stroke-width=".95">
+      <title>AT5G40730 · seedling_Epidermal · detected in 1622 nuclei</title>
+    </circle>
+    <circle id="gene-AT5G44020" cx="105.58" cy="133.54" r="4.08" fill="#A9DAD0" stroke="#173F3C" stroke-width=".95">
+      <title>AT5G44020 · seedling_Epidermal · detected in 2331 nuclei</title>
+    </circle>
+    <circle id="gene-AT3G05490" cx="103.73" cy="111.53" r="4.60" fill="#A9DAD0" stroke="#173F3C" stroke-width=".95">
+      <title>AT3G05490 · seedling_Epidermal · detected in 1762 nuclei</title>
+    </circle>
+    <circle id="gene-AT1G22530" cx="72.00" cy="126.85" r="4.08" fill="#A9DAD0" stroke="#173F3C" stroke-width=".95">
+      <title>AT1G22530 · seedling_Epidermal · detected in 3030 nuclei</title>
+    </circle>
+    <circle id="gene-AT3G14940" cx="127.85" cy="95.32" r="4.08" fill="#A9DAD0" stroke="#173F3C" stroke-width=".95">
+      <title>AT3G14940 · seedling_Epidermal · detected in 1513 nuclei</title>
+    </circle>
+    <circle cx="155.29" cy="121.82" r="12.76" fill="none" stroke="#A9DAD0" opacity=".4" stroke-width=".7" />
+    <circle id="gene-AT2G22470" cx="155.29" cy="121.82" r="8.76" fill="#A9DAD0" stroke="#173F3C" stroke-width=".95">
+      <title>AT2G22470 · seedling_Epidermal · detected in 1406 nuclei</title>
+    </circle>
+    <circle cx="174.04" cy="136.71" r="12.24" fill="none" stroke="#A9DAD0" opacity=".4" stroke-width=".7" />
+    <circle id="gene-AT1G45145" cx="174.04" cy="136.71" r="8.24" fill="#A9DAD0" stroke="#173F3C" stroke-width=".95">
+      <title>AT1G45145 · seedling_Epidermal · detected in 1387 nuclei</title>
+    </circle>
+    <circle cx="203.35" cy="119.92" r="9.64" fill="none" stroke="#A9DAD0" opacity=".4" stroke-width=".7" />
+    <circle id="gene-AT3G05890" cx="203.35" cy="119.92" r="5.64" fill="#A9DAD0" stroke="#173F3C" stroke-width=".95">
+      <title>AT3G05890 · seedling_Epidermal · detected in 1233 nuclei</title>
+    </circle>
+    <circle id="gene-AT1G70410" cx="117.38" cy="166.70" r="4.08" fill="#A9DAD0" stroke="#173F3C" stroke-width=".95">
+      <title>AT1G70410 · seedling_Epidermal · detected in 1770 nuclei</title>
+    </circle>
+    <circle id="gene-AT1G33700" cx="160.71" cy="92.55" r="4.08" fill="#A9DAD0" stroke="#173F3C" stroke-width=".95">
+      <title>AT1G33700 · seedling_Epidermal · detected in 1174 nuclei</title>
+    </circle>
+    <circle cx="157.38" cy="155.51" r="11.72" fill="none" stroke="#A9DAD0" opacity=".4" stroke-width=".7" />
+    <circle id="gene-AT3G13520" cx="157.38" cy="155.51" r="7.72" fill="#A9DAD0" stroke="#173F3C" stroke-width=".95">
+      <title>AT3G13520 · seedling_Epidermal · detected in 1448 nuclei</title>
+    </circle>
+    <circle id="gene-AT5G25980" cx="370.52" cy="58.05" r="5.12" fill="#BAD999" stroke="#173F3C" stroke-width=".95">
+      <title>AT5G25980 · seedling_Guard · detected in 433 nuclei</title>
+    </circle>
+    <circle cx="343.08" cy="112.76" r="10.16" fill="none" stroke="#BAD999" opacity=".4" stroke-width=".7" />
+    <circle id="gene-AT5G26000" cx="343.08" cy="112.76" r="6.16" fill="#BAD999" stroke="#173F3C" stroke-width=".95">
+      <title>AT5G26000 · seedling_Guard · detected in 1367 nuclei</title>
+    </circle>
+    <circle cx="355.92" cy="80.16" r="9.64" fill="none" stroke="#BAD999" opacity=".4" stroke-width=".7" />
+    <circle id="gene-AT3G24140" cx="355.92" cy="80.16" r="5.64" fill="#BAD999" stroke="#173F3C" stroke-width=".95">
+      <title>AT3G24140 · seedling_Guard · detected in 146 nuclei</title>
+    </circle>
+    <circle id="gene-AT4G21730" cx="399.10" cy="93.21" r="4.08" fill="#BAD999" stroke="#173F3C" stroke-width=".95">
+      <title>AT4G21730 · seedling_Guard · detected in 129 nuclei</title>
+    </circle>
+    <circle id="gene-AT5G21105" cx="326.97" cy="46.00" r="4.08" fill="#BAD999" stroke="#173F3C" stroke-width=".95">
+      <title>AT5G21105 · seedling_Guard · detected in 719 nuclei</title>
+    </circle>
+    <circle id="gene-AT3G16340" cx="318.99" cy="69.94" r="4.08" fill="#BAD999" stroke="#173F3C" stroke-width=".95">
+      <title>AT3G16340 · seedling_Guard · detected in 522 nuclei</title>
+    </circle>
+    <circle id="gene-AT1G62480" cx="299.22" cy="98.46" r="4.08" fill="#BAD999" stroke="#173F3C" stroke-width=".95">
+      <title>AT1G62480 · seedling_Guard · detected in 784 nuclei</title>
+    </circle>
+    <circle id="gene-AT1G14460" cx="407.56" cy="69.22" r="4.08" fill="#BAD999" stroke="#173F3C" stroke-width=".95">
+      <title>AT1G14460 · seedling_Guard · detected in 306 nuclei</title>
+    </circle>
+    <circle id="gene-AT1G01320" cx="290.40" cy="140.47" r="4.60" fill="#BAD999" stroke="#173F3C" stroke-width=".95">
+      <title>AT1G01320 · seedling_Guard · detected in 4796 nuclei</title>
+    </circle>
+    <circle id="gene-AT2G15880" cx="331.46" cy="134.84" r="4.60" fill="#BAD999" stroke="#173F3C" stroke-width=".95">
+      <title>AT2G15880 · seedling_Guard · detected in 4768 nuclei</title>
+    </circle>
+    <circle id="gene-AT3G24929" cx="363.78" cy="139.85" r="4.60" fill="#BAD999" stroke="#173F3C" stroke-width=".95">
+      <title>AT3G24929 · seedling_Guard · detected in 3961 nuclei</title>
+    </circle>
+    <circle cx="343.28" cy="173.90" r="9.64" fill="none" stroke="#BAD999" opacity=".4" stroke-width=".7" />
+    <circle id="gene-AT2G21660" cx="343.28" cy="173.90" r="5.64" fill="#BAD999" stroke="#173F3C" stroke-width=".95">
+      <title>AT2G21660 · seedling_Guard · detected in 6333 nuclei</title>
+    </circle>
+    <circle cx="237.35" cy="205.62" r="10.68" fill="none" stroke="#F0B891" opacity=".4" stroke-width=".7" />
+    <circle id="gene-AT1G29930" cx="237.35" cy="205.62" r="6.68" fill="#F0B891" stroke="#173F3C" stroke-width=".95">
+      <title>AT1G29930 · seedling_Mesophyll · detected in 5657 nuclei</title>
+    </circle>
+    <circle cx="284.89" cy="231.45" r="12.76" fill="none" stroke="#F0B891" opacity=".4" stroke-width=".7" />
+    <circle id="gene-AT1G29910" cx="284.89" cy="231.45" r="8.76" fill="#F0B891" stroke="#173F3C" stroke-width=".95">
+      <title>AT1G29910 · seedling_Mesophyll · detected in 4545 nuclei</title>
+    </circle>
+    <circle cx="255.32" cy="187.47" r="9.64" fill="none" stroke="#F0B891" opacity=".4" stroke-width=".7" />
+    <circle id="gene-AT1G29920" cx="255.32" cy="187.47" r="5.64" fill="#F0B891" stroke="#173F3C" stroke-width=".95">
+      <title>AT1G29920 · seedling_Mesophyll · detected in 4237 nuclei</title>
+    </circle>
+    <circle id="gene-AT2G34420" cx="312.77" cy="222.16" r="4.60" fill="#F0B891" stroke="#173F3C" stroke-width=".95">
+      <title>AT2G34420 · seedling_Mesophyll · detected in 6689 nuclei</title>
+    </circle>
+    <circle cx="268.49" cy="211.57" r="11.20" fill="none" stroke="#F0B891" opacity=".4" stroke-width=".7" />
+    <circle id="gene-AT3G54890" cx="268.49" cy="211.57" r="7.20" fill="#F0B891" stroke="#173F3C" stroke-width=".95">
+      <title>AT3G54890 · seedling_Mesophyll · detected in 4266 nuclei</title>
+    </circle>
+    <circle id="gene-AT2G34430" cx="251.98" cy="236.88" r="5.12" fill="#F0B891" stroke="#173F3C" stroke-width=".95">
+      <title>AT2G34430 · seedling_Mesophyll · detected in 3126 nuclei</title>
+    </circle>
+    <circle id="gene-AT5G38410" cx="288.57" cy="258.94" r="5.12" fill="#F0B891" stroke="#173F3C" stroke-width=".95">
+      <title>AT5G38410 · seedling_Mesophyll · detected in 3143 nuclei</title>
+    </circle>
+    <circle cx="293.40" cy="188.89" r="11.72" fill="none" stroke="#F0B891" opacity=".4" stroke-width=".7" />
+    <circle id="gene-AT1G67090" cx="293.40" cy="188.89" r="7.72" fill="#F0B891" stroke="#173F3C" stroke-width=".95">
+      <title>AT1G67090 · seedling_Mesophyll · detected in 5698 nuclei</title>
+    </circle>
+    <circle cx="296.27" cy="208.32" r="9.64" fill="none" stroke="#F0B891" opacity=".4" stroke-width=".7" />
+    <circle id="gene-AT4G10340" cx="296.27" cy="208.32" r="5.64" fill="#F0B891" stroke="#173F3C" stroke-width=".95">
+      <title>AT4G10340 · seedling_Mesophyll · detected in 3050 nuclei</title>
+    </circle>
+    <circle id="gene-AT5G66570" cx="213.76" cy="227.81" r="4.08" fill="#F0B891" stroke="#173F3C" stroke-width=".95">
+      <title>AT5G66570 · seedling_Mesophyll · detected in 3660 nuclei</title>
+    </circle>
+    <circle id="gene-AT4G28080" cx="265.10" cy="165.71" r="4.08" fill="#F0B891" stroke="#173F3C" stroke-width=".95">
+      <title>AT4G28080 · seedling_Mesophyll · detected in 4531 nuclei</title>
+    </circle>
+    <circle id="gene-AT3G61470" cx="243.63" cy="259.00" r="4.08" fill="#F0B891" stroke="#173F3C" stroke-width=".95">
+      <title>AT3G61470 · seedling_Mesophyll · detected in 2573 nuclei</title>
+    </circle>
+    <circle id="gene-AT5G02500" cx="435.57" cy="183.21" r="5.12" fill="#8FBFCB" stroke="#173F3C" stroke-width=".95">
+      <title>AT5G02500 · seedling_Stele · detected in 2318 nuclei</title>
+    </circle>
+    <circle id="gene-AT4G13940" cx="414.40" cy="197.78" r="5.12" fill="#8FBFCB" stroke="#173F3C" stroke-width=".95">
+      <title>AT4G13940 · seedling_Stele · detected in 1562 nuclei</title>
+    </circle>
+    <circle id="gene-AT5G02380" cx="356.33" cy="194.88" r="4.08" fill="#8FBFCB" stroke="#173F3C" stroke-width=".95">
+      <title>AT5G02380 · seedling_Stele · detected in 750 nuclei</title>
+    </circle>
+    <circle id="gene-AT1G56070" cx="380.87" cy="171.34" r="5.12" fill="#8FBFCB" stroke="#173F3C" stroke-width=".95">
+      <title>AT1G56070 · seedling_Stele · detected in 1294 nuclei</title>
+    </circle>
+    <circle id="gene-AT1G43170" cx="474.00" cy="196.20" r="4.60" fill="#8FBFCB" stroke="#173F3C" stroke-width=".95">
+      <title>AT1G43170 · seedling_Stele · detected in 647 nuclei</title>
+    </circle>
+    <circle cx="312.88" cy="165.05" r="11.20" fill="none" stroke="#8FBFCB" opacity=".4" stroke-width=".7" />
+    <circle id="gene-AT5G60390" cx="312.88" cy="165.05" r="7.20" fill="#8FBFCB" stroke="#173F3C" stroke-width=".95">
+      <title>AT5G60390 · seedling_Stele · detected in 1374 nuclei</title>
+    </circle>
+    <circle id="gene-AT4G21960" cx="360.71" cy="216.27" r="4.60" fill="#8FBFCB" stroke="#173F3C" stroke-width=".95">
+      <title>AT4G21960 · seedling_Stele · detected in 2654 nuclei</title>
+    </circle>
+    <circle id="gene-AT1G07590" cx="234.51" cy="152.42" r="4.60" fill="#8FBFCB" stroke="#173F3C" stroke-width=".95">
+      <title>AT1G07590 · seedling_Stele · detected in 4007 nuclei</title>
+    </circle>
+    <circle id="gene-AT4G39260" cx="407.34" cy="159.22" r="4.08" fill="#8FBFCB" stroke="#173F3C" stroke-width=".95">
+      <title>AT4G39260 · seedling_Stele · detected in 3415 nuclei</title>
+    </circle>
+    <circle id="gene-AT5G15200" cx="453.25" cy="163.56" r="4.08" fill="#8FBFCB" stroke="#173F3C" stroke-width=".95">
+      <title>AT5G15200 · seedling_Stele · detected in 721 nuclei</title>
+    </circle>
+    <circle id="gene-AT2G06520" cx="348.38" cy="241.68" r="4.60" fill="#8FBFCB" stroke="#173F3C" stroke-width=".95">
+      <title>AT2G06520 · seedling_Stele · detected in 1486 nuclei</title>
+    </circle>
+    <circle id="gene-AT3G12120" cx="435.92" cy="217.92" r="4.08" fill="#8FBFCB" stroke="#173F3C" stroke-width=".95">
+      <title>AT3G12120 · seedling_Stele · detected in 1636 nuclei</title>
+    </circle>
+  </g>
+</svg>
