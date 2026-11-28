@@ -1,11 +1,8 @@
 .gene-network {
-  --nx-ink: #18264b;
   --nx-paper: #f2f5ff;
   margin: 0;
   min-width: 0;
-  color: var(--nx-ink);
   position: relative;
-  container-type: inline-size;
 }
 .nx-blue { --nx-tone: #3156ca; }
 .nx-sky { --nx-tone: #287ab7; }
@@ -21,18 +18,18 @@
   user-select: none;
   -webkit-user-select: none;
 }
-.nx-guide { color: #667bb4; fill: none; stroke: currentColor; stroke-width: .7; opacity: .26; pointer-events: none; }
-.nx-guide .nx-axis { stroke-opacity: .7; }
+.nx-guide { color: #667bb4; fill: none; stroke: currentColor; stroke-width: .68; opacity: .4; pointer-events: none; }
+.nx-guide .nx-axis { stroke-opacity: .54; }
 .nx-guide .nx-orbit { stroke-dasharray: 2 5; }
 .nx-guide .nx-marker { stroke-opacity: .86; }
 .nx-faces polygon { fill: var(--nx-tone); fill-opacity: .058; }
 .nx-edges line {
   stroke: var(--nx-tone);
-  stroke-width: .8;
-  opacity: .52;
+  stroke-width: .85;
+  opacity: .61;
   vector-effect: non-scaling-stroke;
 }
-.nx-edges .nx-bridge { stroke-width: .8; opacity: .43; }
+.nx-edges .nx-bridge { stroke-width: .8; opacity: .48; }
 .nx-particles { pointer-events: none; }
 .nx-particles circle {
   fill: var(--nx-tone, #5369cb);
@@ -43,19 +40,9 @@
 }
 .nx-hit { fill: transparent; }
 .nx-dot { fill: var(--nx-tone); stroke: var(--nx-paper); stroke-width: 1.05; }
-.nx-hub { fill: none; stroke: var(--nx-tone); stroke-width: .8; stroke-opacity: .52; }
-.nx-hub-outer { stroke-dasharray: 1.15 2.1; stroke-opacity: .35; }
+.nx-hub { fill: none; stroke: var(--nx-tone); stroke-width: .9; stroke-opacity: .6; }
+.nx-hub-outer { stroke-dasharray: 1.25 2.35; stroke-opacity: .39; }
 .nx-focus-ring { fill: none; stroke: var(--nx-tone); stroke-width: 1.5; visibility: hidden; }
-.nx-label {
-  pointer-events: none;
-  display: none;
-  font: 580 13.25px var(--mono);
-  fill: var(--nx-ink);
-  stroke: var(--nx-paper);
-  stroke-width: 3;
-  stroke-linejoin: round;
-  paint-order: stroke fill;
-}
 .gene-network[data-nx-ready] .nx-node { cursor: pointer; touch-action: none; outline: none; }
 .gene-network[data-nx-drag] .nx-node { cursor: grabbing; }
 .gene-network[data-nx-active] .nx-edges line:not(.nx-linked) { opacity: .19; }
@@ -64,40 +51,9 @@
 .gene-network .nx-edges line:is(.nx-near, .nx-linked) { opacity: .95; stroke-width: 1.25; }
 .nx-node.nx-near .nx-hub { stroke-opacity: .95; }
 .nx-node.nx-near .nx-dot { stroke-width: 1.9; }
-.nx-chosen .nx-label { display: block; font-weight: 700; }
 .nx-chosen .nx-focus-ring,
 .nx-node:focus-visible .nx-focus-ring { visibility: visible; }
 .nx-node:focus-visible .nx-focus-ring { stroke: #263b9b; stroke-width: 2.35; }
-
-.nx-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: .7rem 1rem;
-  min-height: 2.6rem;
-  padding-inline: clamp(0px, 2vw, 28px);
-  margin-top: -.45rem;
-}
-.gene-network:not([data-nx-ready]) .nx-footer { visibility: hidden; }
-.nx-readout { min-width: 0; margin-right: auto; }
-.gene-network:not([data-nx-active]) .nx-readout { visibility: hidden; }
-.nx-readout strong, .nx-readout span { display: block; line-height: 1.4; }
-.nx-readout strong { font: 650 .82rem/1.4 var(--mono); }
-.nx-readout span { margin-top: .1rem; font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; }
-.nx-controls:not([hidden]) { display: flex; align-items: center; gap: .32rem; flex-shrink: 0; }
-.nx-reset {
-  inline-size: 34px;
-  block-size: 34px;
-  display: inline-grid;
-  place-items: center;
-  padding: 0;
-  background: #fbfcffb8;
-  color: #2c3b74;
-  border: 1px solid #adb9e0;
-  border-radius: 4px;
-}
-.nx-reset:disabled { visibility: hidden; }
-.nx-reset:enabled:hover { background: white; border-color: #606eb6; }
 
 .nx-visually-hidden {
   position: absolute;
@@ -111,53 +67,9 @@
   white-space: nowrap;
 }
 
-.ambient-network {
-  position: absolute;
-  display: block;
-  overflow: visible;
-  pointer-events: none;
-  color: #5a6db4;
-  z-index: -1;
-  opacity: .65;
-}
-.ambient-network path { fill: none; stroke: currentColor; stroke-width: .75; vector-effect: non-scaling-stroke; }
-.ambient-network circle { fill: currentColor; }
-.ambient-network .ambient-ring { fill: none; stroke: currentColor; stroke-width: .75; }
-.ambient-network [data-nx-ambient-layer]:nth-child(2) { color: #758bd0; }
-.ambient-network [data-nx-ambient-layer]:nth-child(3) { color: #8c73bd; }
-.doc-ambient {
-  width: min(38%, 280px);
-  right: -2%;
-  top: 1%;
-  opacity: .36;
-  mask-image: linear-gradient(115deg, transparent 4%, #000 39%, #000 85%, transparent);
-}
-.footer-ambient {
-  width: min(35%, 390px);
-  right: 1%;
-  bottom: -32%;
-  opacity: .3;
-}
-.shelf-ambient {
-  width: min(33%, 350px);
-  right: 3%;
-  top: -32px;
-  opacity: .24;
-  mask-image: linear-gradient(100deg, transparent, #000);
-}
-
-@container (max-width: 440px) {
-  .nx-label { font-size: 18px; }
-  .nx-footer { padding: 0 1px; }
-}
-@media (max-width: 720px) {
-  .doc-ambient { right: 0; opacity: .3; }
-  .shelf-ambient { top: 0; }
-}
 @media (pointer: coarse) {
   .nx-hit { r: 17px; }
-  .nx-reset { inline-size: 44px; block-size: 44px; }
 }
 @media print {
-  .nx-footer, .nx-particles, .ambient-network { display: none; }
+  .nx-particles { display: none; }
 }

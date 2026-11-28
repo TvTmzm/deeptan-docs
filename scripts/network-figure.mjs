@@ -80,10 +80,6 @@ function renderEdges() {
   }).join('');
 }
 
-const labelOffsets = new Map([
-  [4,[-5,-14,'end']], [20,[8,-12,'start']], [34,[10,-10,'start']], [37,[-8,17,'end']]
-]);
-
 function renderNode(node, index) {
   const id = index + 1;
   const name = gene(id);
@@ -92,13 +88,10 @@ function renderNode(node, index) {
   const ring = degree >= 7
     ? `<circle class="nx-hub" r="${Number(r)+3.8}"/><circle class="nx-hub nx-hub-outer" r="${Number(r)+7.8}"/>`
     : '';
-  const [dx,dy,anchor] = labelOffsets.get(id) || [10,-10,'start'];
 
-  return `<g class="nx-node nx-${node.tone}" data-node="${id}" data-x="${node.x}" data-y="${node.y}" transform="translate(${node.x} ${node.y})">
-    <title>${name}, ${degree} neighbors</title>
+  return `<g class="nx-node nx-${node.tone}" data-node="${id}" data-gene="${name}" data-x="${node.x}" data-y="${node.y}" transform="translate(${node.x} ${node.y})">
     <circle class="nx-hit" r="13.5"/>
     ${ring}<circle class="nx-dot" r="${r}"/><circle class="nx-focus-ring" r="${Number(r)+5.5}"/>
-    <text class="nx-label" x="${dx}" y="${dy}" text-anchor="${anchor}" aria-hidden="true">${name}</text>
   </g>`;
 }
 
@@ -121,38 +114,7 @@ export function renderNetworkFigure() {
         <g class="nx-genes">${nodes.map(renderNode).join('')}</g>
       </svg>
     </div>
-    <div class="nx-footer">
-      <div class="nx-readout"><strong data-nx-name></strong><span data-nx-detail></span></div>
-      <div class="nx-controls" hidden>
-        <button class="nx-reset" data-nx-reset type="button" title="Reset network" aria-label="Reset network" disabled><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.3 8a6 6 0 1 1 0 4 M4 3.8v4.5h4.5" stroke-width="1.5"/></svg></button>
-      </div>
-      <span id="nx-keyboard" class="nx-visually-hidden">Use the arrow keys to move between genes. Shift and an arrow key move the focused gene. Press Enter to select it and Escape to clear the selection.</span>
-      <span class="nx-visually-hidden" data-nx-announcement role="status" aria-live="polite"></span>
-    </div>
+    <span id="nx-keyboard" class="nx-visually-hidden">Use arrow keys to move between genes. Shift and an arrow key move the focused gene. Press Enter to select it. Escape clears the selection and restores the original layout.</span>
+    <span class="nx-visually-hidden" data-nx-announcement role="status" aria-live="polite"></span>
   </figure>`;
-}
-
-// Smaller motifs repeat the homepage's visual syntax in reading spaces.
-const ambientGroups = [
-  {
-    coordinates: [[26,89],[58,54],[103,68],[91,109],[143,38],[154,93]],
-    links: 'M26 89 58 54 103 68 91 109 26 89m77-21 40-30 11 55-51-25'
-  },
-  {
-    coordinates: [[128,64],[163,23],[217,48],[222,84],[182,111],[240,122]],
-    links: 'M128 64 163 23 217 48 222 84 182 111 128 64m54 47 58 11-18-38m-94-20 89-16'
-  },
-  {
-    coordinates: [[212,105],[245,54],[285,24],[317,60],[284,90],[315,113]],
-    links: 'M212 105 245 54 285 24 317 60 284 90 212 105m72-15 31 23 2-53m-72-6 39 36'
-  }
-];
-
-export function renderAmbientNetwork(location) {
-  const layers = ambientGroups.map(({coordinates,links}) =>
-    `<g data-nx-ambient-layer><path d="${links}"/>${coordinates.map(([x,y],index) =>
-      `<circle cx="${x}" cy="${y}" r="${index === 2 ? 3.2 : 1.85}"/>${index === 2 ? `<circle class="ambient-ring" cx="${x}" cy="${y}" r="7"/>` : ''}`
-    ).join('')}</g>`
-  ).join('');
-  return `<svg class="ambient-network ${location}-ambient" data-nx-ambient viewBox="0 0 336 138" width="336" height="138" aria-hidden="true" focusable="false">${layers}</svg>`;
 }

@@ -1,7 +1,7 @@
 (() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const MOTION_RATE = 1.5;
-  const scenes = new Map();
+  let scene;
   let frame = 0;
   let previousTime = 0;
   let leaving = false;
@@ -14,17 +14,14 @@
     frame = 0;
     const step = previousTime ? Math.min(70, now - previousTime) : 16;
     previousTime = now;
-    for (const scene of scenes.values()) {
-      if (!scene.visible) continue;
-      scene.elapsed += step;
-      // Advance the motion timeline without increasing the redraw frequency.
-      scene.draw(scene.elapsed, scene.elapsed * MOTION_RATE);
-    }
+    scene.elapsed += step;
+    // Advance motion independently of the redraw interval.
+    scene.draw(scene.elapsed, scene.elapsed * MOTION_RATE);
     schedule();
   }
 
   function schedule() {
-    if (canAnimate() && [...scenes.values()].some(scene => scene.visible)) {
+    if (canAnimate() && scene.visible) {
       if (!frame) frame = requestAnimationFrame(tick);
       return;
     }
@@ -34,46 +31,25 @@
   }
 
   function updateMotion() {
-    document.documentElement.toggleAttribute('data-motion-paused', reducedMotion.matches);
-    if (!canAnimate()) for (const scene of scenes.values()) scene.stop?.();
+    if (!canAnimate()) scene.stop();
     schedule();
   }
-
-  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      const scene = scenes.get(entry.target);
-      scene.visible = entry.isIntersecting;
-      if (!scene.visible) scene.stop?.();
-    }
-    schedule();
-  }) : null;
 
   function animate(element, draw, stop) {
-    scenes.set(element, {draw, stop, elapsed: 0, visible: !observer});
-    observer?.observe(element);
-  }
-
-  function animateAmbient(element, index) {
-    const layers = [...element.querySelectorAll('[data-nx-ambient-layer]')];
-    let paintedAt = 0;
-    animate(element, (elapsed, motionTime) => {
-      if (elapsed - paintedAt < 39) return;
-      paintedAt = elapsed;
-      for (const [layerIndex, layer] of layers.entries()) {
-        const phase = 1.1 * (layerIndex + index);
-        const x = 7.5 * (Math.sin(motionTime / (2200 + 340 * layerIndex) + phase) - Math.sin(phase));
-        const y = 5.5 * (Math.sin(motionTime / (2780 + 240 * layerIndex) + phase) - Math.sin(phase));
-        layer.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')');
-      }
-    });
+    scene = {draw, stop, elapsed: 0, visible: true};
+    if ('IntersectionObserver' in window) {
+      scene.visible = false;
+      const observer = new IntersectionObserver(([entry]) => {
+        scene.visible = entry.isIntersecting;
+        if (!scene.visible) stop();
+        schedule();
+      });
+      observer.observe(element);
+    }
   }
 
   function initExplorer(root) {
     const svg = root.querySelector('.nx-map');
-    const controls = root.querySelector('.nx-controls');
-    const reset = root.querySelector('[data-nx-reset]');
-    const name = root.querySelector('[data-nx-name]');
-    const detail = root.querySelector('[data-nx-detail]');
     const announcement = root.querySelector('[data-nx-announcement]');
     const particles = root.querySelector('.nx-particles');
     const bounds = svg.viewBox.baseVal;
@@ -83,11 +59,8 @@
       const id = Number(element.dataset.node);
       const x = Number(element.dataset.x);
       const y = Number(element.dataset.y);
-      const label = element.querySelector('.nx-label');
       nodes.set(id, {
-        id, element, x, y, label, name: label.textContent, startX: x, startY: y, baseX: x, baseY: y,
-        labelX: Number(label.getAttribute('x')), labelY: Number(label.getAttribute('y')),
-        anchor: label.getAttribute('text-anchor'),
+        id, element, x, y, name: element.dataset.gene, startX: x, startY: y, baseX: x, baseY: y,
         radius: Number(element.querySelector('.nx-dot').getAttribute('r')),
         neighbors: [], edges: [], faces: []
       });
@@ -203,14 +176,6 @@
         pulse(active);
       }
       root.toggleAttribute('data-nx-active',Boolean(active));
-      if (active) {
-        name.textContent = `${active.name} · ${active.neighbors.length} neighbors`;
-        detail.textContent = geneList(active);
-      } else {
-        name.textContent = '';
-        detail.textContent = '';
-      }
-      reset.disabled = !selected && !ordered.some(n => n.baseX !== n.startX || n.baseY !== n.startY);
     }
 
     function select(node) {
@@ -225,19 +190,6 @@
         ? `Selected ${node.name}. Neighbors: ${geneList(node)}.`
         : 'Gene selection cleared.';
       refresh();
-    }
-
-    function placeLabel(node) {
-      let dx = node.labelX;
-      let dy = node.labelY;
-      let anchor = node.anchor;
-      if (node.x < 50 && anchor === 'end') { dx = 10; anchor = 'start'; }
-      if (node.x > bounds.width - 50 && anchor === 'start') { dx = -10; anchor = 'end'; }
-      if (node.y < 30 && dy < 0) dy = 18;
-      if (node.y > bounds.height - 24 && dy > 0) dy = -13;
-      node.label.setAttribute('x',String(dx));
-      node.label.setAttribute('y',String(dy));
-      node.label.setAttribute('text-anchor',anchor);
     }
 
     function drawNode(node) {
@@ -259,7 +211,6 @@
       node.x = x;
       node.y = y;
       drawNode(node);
-      placeLabel(node);
       for (const edge of node.edges) drawEdge(edge);
       for (const face of node.faces) drawFace(face);
     }
@@ -335,7 +286,6 @@
       node.baseX = clamp(x, bounds.x + 15, bounds.x + bounds.width - 15);
       node.baseY = clamp(y, bounds.y + 15, bounds.y + bounds.height - 15);
       moveNode(node, node.baseX, node.baseY);
-      reset.disabled = false;
     }
 
     // Invert the full SVG viewport transform so drag works across breakpoints,
@@ -427,7 +377,7 @@
           select(selected === node ? null : node);
         } else if (event.key === 'Escape') {
           event.preventDefault();
-          select(null);
+          restoreLayout();
         }
       });
       // Synthetic activation (e.g. assistive technology) has no pointer stream.
@@ -462,16 +412,20 @@
       });
     }
 
-    reset.addEventListener('click', () => {
+    function restoreLayout() {
       finishDrag(true);
       for (const node of ordered) {
+        if (node.baseX === node.startX && node.baseY === node.startY) continue;
         node.baseX = node.startX;
         node.baseY = node.startY;
         moveNode(node, node.startX, node.startY);
       }
       select(null);
-      tabStop.element.focus({preventScroll:true});
-      announcement.textContent = 'Network layout and selection reset.';
+      announcement.textContent = 'Network layout restored and selection cleared.';
+    }
+
+    svg.addEventListener('click', event => {
+      if (!event.target.closest('[data-node]')) select(null);
     });
     animate(svg, draw, () => {
       finishDrag(true);
@@ -483,14 +437,13 @@
 
     svg.setAttribute('role','group');
     svg.setAttribute('aria-describedby','nx-desc nx-keyboard');
-    controls.hidden = false;
     root.setAttribute('data-nx-ready','');
     refresh();
   }
 
   const explorer = document.querySelector('[data-gene-network]');
-  if (explorer && !explorer.hasAttribute('data-nx-ready')) initExplorer(explorer);
-  document.querySelectorAll('[data-nx-ambient]').forEach(animateAmbient);
+  if (!explorer || explorer.hasAttribute('data-nx-ready')) return;
+  initExplorer(explorer);
   reducedMotion.addEventListener('change', updateMotion);
   document.addEventListener('visibilitychange', updateMotion);
   window.addEventListener('pagehide', () => { leaving = true; updateMotion(); });

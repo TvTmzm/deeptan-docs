@@ -4,7 +4,6 @@ import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {createRequire} from 'node:module';
 import {groups, packageUrl, release, repository, revision} from './catalog.mjs';
-import {renderAmbientNetwork} from './network-figure.mjs';
 import {esc, icon, head, header, nav, commonEnd, homepage} from './ui.mjs';
 
 const require = createRequire(import.meta.url);
@@ -24,6 +23,7 @@ const save = (name,body) => writeFile(path.join(out,name),body);
 function pageHtml(id,title,description,body) {
   const canonical = new URL(id === 'index' ? './' : id + '.html',siteHome);
   return head(title,description,id,canonical.href) + `<body class="${id==='index'?'home-page':'article-page'}">` +
+    '<canvas class="ambient-field" data-ambient-field width="1" height="1" aria-hidden="true"></canvas>' +
     header(id) + body + commonEnd(id) + '</body></html>\n';
 }
 
@@ -36,7 +36,7 @@ function article(id, title, lead, content, headings, position, group) {
   const links = headings.filter(h=>h.level==='2').map(h=>`<a href="#${h.id}">${esc(h.title)}</a>`).join('');
   return `<div class="doc-shell">
 <aside class="aside-nav"><nav aria-label="Documentation chapters">${nav(id)}</nav></aside>
-<main id="main" class="doc-body"><header class="doc-intro">${renderAmbientNetwork('doc')}<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Docs</a><span aria-hidden="true">/</span><span>${esc(group)}</span></nav>
+<main id="main" class="doc-body"><header class="doc-intro"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Docs</a><span aria-hidden="true">/</span><span>${esc(group)}</span></nav>
 <h1>${esc(title)}</h1><p class="doc-lead">${lead}</p><div class="doc-meta"><a href="${packageUrl}${release}/">Package v${release}</a><span aria-hidden="true">·</span><a href="${repository}/tree/${revision}">Source ${revision.slice(0,7)}</a></div></header>
 ${links ? `<details class="mobile-toc"><summary>${icon('list',16)} On this page ${icon('chevron',15)}</summary><nav aria-label="Jump to section">${links}</nav></details>`:''}
 <article class="prose">${content}</article><nav class="page-pager" aria-label="Adjacent guides">${pagerLink(pages[position-1],'Previous guide')}${pagerLink(pages[position+1],'Next guide')}</nav></main>
@@ -47,7 +47,7 @@ await mkdir(out,{recursive:true});
 // Copy the public figures, fonts and reproducible examples by name.
 const publicFiles = {
   assets: [
-    'styles.css','documentation.css','site.js','network-explorer.css','network-explorer.js',
+    'styles.css','documentation.css','site.js','network-explorer.css','network-explorer.js','ambient-field.js',
     'field-lines.svg','favicon.svg','framework.png','framework-preview.webp','seedling-network.svg',
     'github-mark.svg','pypi-mark.png','inter-latin.woff2','stix-two-normal.woff2','stix-two-italic.woff2',
     'DeepTAN-LICENSE.txt','Inter-OFL.txt','STIX-OFL.txt','Octicons-LICENSE.txt','Warehouse-LICENSE.txt'
@@ -97,11 +97,11 @@ await save('assets/search-index.js','window.DEEPTAN_SEARCH='+JSON.stringify(sear
 documents.set('404.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page unavailable · DeepTAN Docs</title><link rel="stylesheet" href="${esc(new URL('assets/styles.css',siteHome).href)}"></head><body><main class="error-page"><h1>Page unavailable</h1><p>This documentation page could not be found.</p><a class="button primary" href="${esc(siteHome.href)}">Open the DeepTAN documentation ${icon('right')}</a></main></body></html>`);
 // Version the shell and lazy index together so returning readers receive a matching set.
 const hash = createHash('sha256').update(JSON.stringify(searchIndex));
-for (const name of ['styles.css','documentation.css','site.js','network-explorer.css','network-explorer.js']) {
+for (const name of ['styles.css','documentation.css','site.js','network-explorer.css','network-explorer.js','ambient-field.js']) {
   hash.update((await readFile(path.join(root,'assets',name),'utf8')).replace(/\r\n/g,'\n'));
 }
 const version = hash.digest('hex').slice(0,12);
 await Promise.all([...documents].map(([filename,html])=>save(filename,
-  html.replace(/(assets\/(?:(?:styles|documentation)\.css|site\.js|network-explorer\.(?:css|js)))(?=")/g, path=>path+'?v='+version)
+  html.replace(/(assets\/(?:(?:styles|documentation)\.css|(?:site|ambient-field)\.js|network-explorer\.(?:css|js)))(?=")/g, path=>path+'?v='+version)
 )));
 console.log(`Built ${pages.length} documentation pages and ${searchIndex.length} searchable entries.`);
