@@ -1,5 +1,5 @@
 import {groups, repository, docsRepository, release, revision, packageUrl, softwareDoi} from './catalog.mjs';
-import {renderNetworkFigure} from './network-figure.mjs';
+import {renderAmbientNetwork, renderNetworkFigure} from './network-figure.mjs';
 
 export const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 
@@ -22,8 +22,8 @@ export function icon(name,size=18) {
 }
 
 export function head(title,description,id,canonical) {
-  const figureStyles = id === 'index' ? '<link rel="stylesheet" href="assets/network-explorer.css">' : '';
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · DeepTAN Docs</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta name="theme-color" content="#faf9f4"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preload" as="font" type="font/woff2" href="assets/stix-two-normal.woff2" crossorigin><link rel="stylesheet" href="assets/styles.css">${figureStyles}<noscript><style>.header-actions,.copy-code{display:none}</style></noscript></head>`;
+  const documentationStyles = id === 'index' ? '' : '<link rel="stylesheet" href="assets/documentation.css">';
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · DeepTAN Docs</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta name="theme-color" content="#f9faff"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preload" as="font" type="font/woff2" href="assets/stix-two-normal.woff2" crossorigin><link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/network-explorer.css">${documentationStyles}<noscript><style>.header-actions,.copy-code{display:none}</style></noscript></head>`;
 }
 
 export function brand() {
@@ -44,6 +44,7 @@ export function header(id) {
 <header class="site-header"><div class="header-inner">${brand()}<a href="index.html" class="docs-word">Documentation</a>
 <nav class="toplinks" aria-label="Main navigation">${siteSections(id)}</nav>
 <div class="header-actions"><button class="search-open" type="button" aria-label="Search documentation">${icon('search')}<span>Search docs</span><kbd>/</kbd></button>
+<button class="motion-toggle" type="button" data-motion-toggle hidden aria-label="Pause decorative motion" aria-pressed="false" title="Pause motion"><svg class="motion-pause" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7.5 5v10m5-10v10"/></svg><svg class="motion-play" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m7 5 8 5-8 5z"/></svg></button>
 <button class="mobile-menu" type="button" aria-label="Open documentation menu" aria-expanded="false" aria-controls="mobile-drawer">${icon('menu',21)}</button></div></div></header><noscript><details class="offline-nav"><summary>Browse the documentation</summary><nav aria-label="Documentation pages">${nav(id)}</nav></details></noscript>`;
 }
 
@@ -67,10 +68,10 @@ export function figureViewer() {
 
 export function commonEnd(id) {
   const hasViewer=id==='index' || id==='workflow';
-  return `<footer class="site-footer"><div class="footer-inner"><div>${brand()}<span class="footer-edition">Documentation · v${release}</span></div><nav class="footer-resources" aria-label="Software resources">${resourceLinks(true)}</nav><a class="issue-link" href="${docsRepository}/issues">Documentation issues ${icon('external',14)}</a></div></footer>
+  return `<footer class="site-footer">${renderAmbientNetwork('footer')}<div class="footer-inner"><div>${brand()}<span class="footer-edition">Documentation · v${release}</span></div><nav class="footer-resources" aria-label="Software resources">${resourceLinks(true)}</nav><a class="issue-link" href="${docsRepository}/issues">Documentation issues ${icon('external',14)}</a></div></footer>
 <dialog id="search-dialog" aria-label="Search documentation"><div class="search-input-row">${icon('search',20)}<input type="search" id="doc-search" aria-label="Search pages, commands and parameters" placeholder="Search pages, commands and parameters" autocomplete="off"><button type="button" data-dismiss="search-dialog" aria-label="Close search">${icon('close')}</button></div><div class="search-body"><p id="search-status" role="status"></p><div id="search-results"></div></div></dialog>
 <dialog id="mobile-drawer" aria-label="Documentation menu"><div class="drawer-header"><strong>Documentation</strong><button type="button" data-dismiss="mobile-drawer" aria-label="Close menu">${icon('close')}</button></div><nav aria-label="All documentation pages">${nav(id)}</nav></dialog>
-${hasViewer ? figureViewer() : ''}<script defer src="assets/site.js"></script>${id === 'index' ? '<script defer src="assets/network-explorer.js"></script>' : ''}`;
+${hasViewer ? figureViewer() : ''}<script defer src="assets/site.js"></script><script defer src="assets/network-explorer.js"></script>`;
 }
 
 const method = [
@@ -95,13 +96,13 @@ function guideShelf() {
     ['Train and adapt',[['Model training','training'],['Context-specific fine-tuning','finetuning'],['Prediction and embeddings','prediction']]],
     ['Explore results',[['Gene network inference','networks'],['Biological case studies','case-studies'],['API and outputs','api-reference']]]
   ];
-  return `<section class="guide-shelf shell" id="guides" aria-labelledby="guide-heading"><div class="section-head"><h2 id="guide-heading">User guides</h2><a class="text-action" href="troubleshooting.html">Troubleshooting ${icon('right',17)}</a></div>
+  return `<section class="guide-shelf shell" id="guides" aria-labelledby="guide-heading">${renderAmbientNetwork('shelf')}<div class="section-head"><h2 id="guide-heading">User guides</h2><a class="text-action" href="troubleshooting.html">Troubleshooting ${icon('right',17)}</a></div>
 <div class="shelf-columns">${sections.map(([title,links],i)=>`<div class="shelf-group tone-${i}"><h3>${title}</h3><ul>${links.map(([label,href])=>`<li><a href="${href}.html">${label} ${icon('right',16)}</a></li>`).join('')}</ul></div>`).join('')}</div></section>`;
 }
 
 export function homepage() {
   return `<main id="main"><section class="hero" aria-labelledby="hero-heading"><div class="hero-inner shell"><div class="hero-copy">
-<a class="release-line" href="${packageUrl}${release}/" aria-label="DeepTAN release ${release} on PyPI"><span class="release-dot"></span>DeepTAN v${release}</a>
+<a class="release-line" href="${packageUrl}${release}/" aria-label="DeepTAN release ${release} on PyPI">DeepTAN v${release}</a>
 <h1 id="hero-heading">Trait-associated<br><em>gene networks</em></h1>
 <p>DeepTAN learns from multi-omics data to reconstruct molecular profiles, predict phenotypes and infer context-specific gene associations.</p>
 <div class="hero-actions"><a class="button primary" href="quickstart.html">Quick start ${icon('right')}</a><a class="button secondary" href="installation.html">Installation</a></div></div>

@@ -17,13 +17,13 @@ Open `http://localhost:8000/`. The build generates static pages, a local search 
 ## Edit and publish
 
 - Edit the Markdown chapters in `content/`. Their IDs, ordering and reference software version are in `scripts/catalog.mjs`. Heading text determines section URLs.
-- The homepage and shared layouts are in `scripts/ui.mjs`. Site-wide styles are in `assets/styles.css`. The homepage network has its own drawing in `scripts/network-figure.mjs` and small interaction and style files in `assets/`.
+- The homepage and shared layouts are in `scripts/ui.mjs`. Site-wide styles are in `assets/styles.css` with reading layouts in `assets/documentation.css`. The network illustrations are in `scripts/network-figure.mjs`. The shared motion controller and styles are in `assets/`.
 - For a new public download or figure, record the source and how it was generated, then add its filename to `publicFiles` in `scripts/build.mjs`. Keep working data outside the website repository. The downloadable practice dataset can be regenerated with `examples/make_demo_inputs.py`.
 - Preview changes and merge to `main` in [the documentation repository](https://github.com/TvTmzm/deeptan-docs). The [Publish documentation workflow](https://github.com/TvTmzm/deeptan-docs/actions/workflows/pages.yml) builds and publishes `dist/` at the existing Pages address. In **Settings → Pages**, the deployment source is **GitHub Actions**.
 
 ## Scientific content and data provenance
 
-The home network is a fixed, simulated undirected graph. Its layout, connections and moving particles illustrate how to explore neighbors. The seedling case study uses a separate, reproducible figure derived from the [authors’ public seedling data](https://github.com/wangying608/deeptan/tree/3d1c56039aa602e19d929b433c7a701e09d4ab9e/data). The case page identifies the source and selection rule and links the [figure generator](examples/seedling_graph.py). It describes co-detection separately from learned DeepTAN associations.
+The homepage uses a simulated undirected graph with a fixed topology. Positions drift and nearby edges carry particles in response to the pointer. The header motion control applies across the site and respects the system preference for reduced motion. The seedling case study uses a separate, reproducible figure derived from the [authors’ public seedling data](https://github.com/wangying608/deeptan/tree/3d1c56039aa602e19d929b433c7a701e09d4ab9e/data). The case page identifies the source and selection rule and links the [figure generator](examples/seedling_graph.py). It describes co-detection separately from learned DeepTAN associations.
 
 All four Parquet tables in `examples/deeptan-demo-inputs.zip` are simulated. The table checks, readback examples and illustrative command settings teach the file contracts. Dataset splits, identifiers, hardware settings and biological analysis thresholds for a new project depend on that project’s data and research question. The bulk case demonstrates the target transformation on the released phenotype tables without displaying individual records.
 
