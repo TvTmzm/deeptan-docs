@@ -149,7 +149,7 @@
     ink.strokeStyle = '#647abb';
     for (const [level, links] of linkBands.entries()) {
       if (!links.length) continue;
-      ink.globalAlpha = .075 + level * .042;
+      ink.globalAlpha = .115 + level * .042;
       ink.lineWidth = level >= 4 ? .9 : .65;
       ink.beginPath();
       for (let i = 0; i < links.length; i += 2) {
