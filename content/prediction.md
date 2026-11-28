@@ -46,6 +46,7 @@ Each `batch_*` group covers one batch in the prediction pass. Here `B` is its ob
 ```python
 import h5py
 import numpy as np
+import pandas as pd
 
 with h5py.File("work/demo/results/test.h5", "r") as handle:
     batches = sorted(
@@ -66,7 +67,6 @@ print(embedding.shape, scores.shape)
 For classification, the class with the largest logit is the predicted class. Column order follows the one-hot training table. This example exports a class prediction and its model probability for each observation in the quickstart.
 
 ```python
-import pandas as pd
 from scipy.special import softmax
 
 classes = [name for name in label_columns if name != "bc"]
@@ -80,34 +80,37 @@ predictions = pd.DataFrame({
 predictions.to_csv("work/demo/results/classes.csv", index=False)
 ```
 
-For a single-target regression run, use `scores[:, 0]` directly. Join estimates to measured phenotypes by observation ID and evaluate the matched held-out observations together. MAE and MSE report error on the target scale. Pearson correlation describes linear association and requires nonconstant estimates and targets. The bulk fine-tuning runner produces its own CSV with `obs_name`, `FT16_true` and `FT16_pred`. For a transformed phenotype, these values are on the scale supplied to the bulk workflow. [Application cases](case-studies.html)
+For a single-target regression run, use `scores[:, 0]` directly. Join estimates to measured phenotypes by observation ID and evaluate the matched held-out observations together. MAE and RMSE have the same units as the target. MSE has squared target units. Pearson correlation describes linear association and requires nonconstant estimates and targets. The bulk fine-tuning runner produces its own CSV with `obs_name`, `FT16_true` and `FT16_pred`. For a transformed phenotype, these values are on the scale supplied to the bulk workflow. [Application cases](case-studies.html)
 
 ## Inspect one reconstructed feature
 
-Use the feature's stored index to select a column of `node_recon_all`. The example reads one feature directly from disk and pairs its values with observation IDs, without loading the full molecular or latent tensor. Replace the selected feature with a known biological identifier to examine a specific target.
+Use the feature's stored index to select a column of `node_recon_all`. The example reads one feature directly from disk and pairs its values with observation IDs, without loading the full molecular or latent tensor. The code selects one named feature from the synthetic graph. In your own analysis, select the identifier for the target you want to examine.
 
 ```python
 with h5py.File("work/demo/results/test.h5", "r") as handle:
     feature_ids = handle["metadata/dict_node_names"]
-    gene = next(iter(feature_ids))
+    gene = sorted(feature_ids)[0]
     index = int(feature_ids[gene][()])
     values = np.concatenate([
         handle[key]["node_recon_all"][:, index, 0] for key in batches
     ])
 reconstructed = pd.DataFrame({"obs_name": obs_ids, gene: values})
-print(reconstructed.head())
+reconstructed.to_csv("work/demo/results/reconstructed_feature.csv", index=False)
 ```
 
 Compare against measurements using the same preprocessing and graph membership as the evaluation question. For example, use observed held-out gene values to assess reconstruction on measured entries. Distinguish measured zeros and features omitted during graph construction from genuinely unmeasured features when defining an imputation benchmark.
 
 ## Cluster sample representations
 
-The rows of `g_embedding` can be analysed with standard tools. This optional example clusters the embeddings with scikit-learn. The number of clusters is an analysis choice. It uses three for the three-class synthetic quickstart and requires at least three distinct observations. Cluster indices are arbitrary identifiers. Compare their distribution against known annotations after fitting.
+The rows of `g_embedding` can be analysed with standard tools. This optional example clusters the embeddings with scikit-learn. The number of clusters is an analysis choice. The demonstration chooses three clusters for the synthetic exercise. For your own data, choose the number of clusters independently of held-out labels and check that the split contains enough distinct embeddings. Cluster indices are arbitrary identifiers. Compare their distribution against known annotations after fitting.
 
 ```python
 from sklearn.cluster import KMeans
 
-cluster = KMeans(n_clusters=3, n_init=10, random_state=42).fit_predict(embedding)
+n_clusters = 3  # Synthetic quick start
+if np.unique(embedding, axis=0).shape[0] < n_clusters:
+    raise ValueError("Choose fewer clusters or inspect repeated sample embeddings.")
+cluster = KMeans(n_clusters=n_clusters, n_init=10, random_state=42).fit_predict(embedding)
 pd.DataFrame({"obs_name": obs_ids, "cluster": cluster}).to_csv(
     "work/demo/results/clusters.csv", index=False
 )

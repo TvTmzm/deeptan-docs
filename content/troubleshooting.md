@@ -28,7 +28,7 @@ Install the PyG extension wheels for that exact PyTorch and CUDA build. The inst
 
 ## Where are the pretrained model and the bulk predictors?
 
-The public checkout supplies tissue H5ADs, cell-population H5ADs and two bulk FT16 tables. For the 89,654-cell pretraining study, the repository directs readers to raw-data accessions in Supplemental Table 1. The prepared pretraining H5AD and model checkpoint are absent from the pinned tree. For context adaptation, provide your own compatible base checkpoint, its training guidance graph and its LitData feature metadata. To run an end-to-end example using the public software alone, the quick start trains a small base model from scratch. The two public bulk Parquets each contain `obs_names` and `FT16`. For trait prediction, supply accession-matched molecular predictors separately. [Data inventory](https://github.com/wangying608/deeptan/tree/3d1c56039aa602e19d929b433c7a701e09d4ab9e/data) · [Quick start](quickstart.html) · [Flowering-time case](case-studies.html)
+The public checkout supplies tissue H5ADs, cell-population H5ADs and two bulk FT16 tables. For the pretraining inputs, the repository directs readers to the raw-data accessions in Supplemental Table 1. The prepared pretraining H5AD and model checkpoint are absent from the pinned tree. For context adaptation, provide your own compatible base checkpoint, its training guidance graph and its LitData feature metadata. To run an end-to-end example using the public software alone, the quick start trains a small base model from scratch. The two public bulk Parquets each contain `obs_names` and `FT16`. For trait prediction, supply accession-matched molecular predictors separately. [Data inventory](https://github.com/wangying608/deeptan/tree/3d1c56039aa602e19d929b433c7a701e09d4ab9e/data) · [Quick start](quickstart.html) · [Flowering-time case](case-studies.html)
 
 ## Why is the guidance graph empty or unexpectedly large?
 
@@ -42,13 +42,13 @@ with np.load("work/demo/guide.npz") as graph:
     print("Saved pairs", len(graph["mi_values"]))
 ```
 
-For an empty or failed build, confirm that the training matrix has more than 10 observations, multiple varying molecular features and finite values. The smallest window must round to at least two observations and both increments to at least one. In small pilot cohorts start with the default sliding-window ratios. A high `--thremi` can eliminate nearly all feature pairs. If increasing `--threcv` leaves the feature count unchanged, specify `--nfeat 0` to activate the CV threshold. With a positive `--nfeat`, the program instead selects the highest-ranked features up to that cap. If the optional `--chksim` pass fails at an `Option::unwrap()`, rerun under a fresh prefix without the redundancy pass. [Graph settings and size checks](guidance-graph.html)
+For an empty or failed build, confirm that the training matrix has more than 10 observations, multiple varying molecular features and finite values. The smallest window must round to at least two observations and both increments to at least one. Check the rounded window and step sizes against the number of **training** observations before choosing ratios for a small cohort. A high `--thremi` can eliminate nearly all feature pairs. If increasing `--threcv` leaves the feature count unchanged, specify `--nfeat 0` to activate the CV threshold. With a positive `--nfeat`, the program instead selects the highest-ranked features up to that cap. If the optional `--chksim` pass fails at an `Option::unwrap()`, rerun under a fresh prefix without the redundancy pass. [Graph settings and size checks](guidance-graph.html)
 
 ## Why is LitData looking for a missing Parquet or feature?
 
 The graph loader recovers names from a companion Parquet. For `work/demo/guide.npz` it opens `work/demo/guide.parquet`. Produce both in the same graph build using a **fresh, extensionless output prefix**. If an existing output name was reused, the writer may add different timestamps to the two files. Pairing files from different runs can assign scores to the wrong genes.
 
-Validation and test matrices must include every feature retained by the training graph, with exactly matching names. To locate names behind a `ColumnNotFoundError`, inspect only the Parquet schemas.
+Validation and test matrices must include every feature retained by the training graph, with exactly matching names. To diagnose a `ColumnNotFoundError`, compare Parquet schemas locally. This check reports the number of missing columns per split.
 
 ```python
 import polars as pl
@@ -56,7 +56,7 @@ import polars as pl
 required = set(pl.read_parquet_schema("work/demo/guide.parquet"))
 for split in ("val", "tst"):
     received = set(pl.read_parquet_schema(f"work/demo/{split}.parquet"))
-    print(split, sorted(required - received)[:20])
+    print(split, "missing columns", len(required - received))
 ```
 
 Resolve differing gene or assay identifiers in the measurement tables and regenerate the affected artifacts. A truly unmeasured feature and a measured zero have distinct biological interpretations. Choose how to represent missing assays before training. [Input formats](input-formats.html) · [Build LitData](litdata.html)
@@ -67,6 +67,12 @@ Use a unique string `obs_names` in each molecular table. Use matching IDs under 
 
 During classification the weight helper explicitly excludes `bc` and replaces the last column's count with the mean count. The package's annotation helpers add a final `ct_unknown` column. Another class with zero training support can produce unusable weights. The fit-time class weights also use all rows in the cached label table. For training-only frequency estimates, serialize the full labels onto the graphs and restrict the cached weighting table to training IDs as shown in the LitData guide. For a continuous target, supply a numeric column and select regression with `deeptan-fit --ir`. [Target validation](input-formats.html) · [Class-weight preparation](litdata.html)
 
+## Why do several bulk samples receive the same target?
+
+If the matcher stops with `AttributeRemovedError` for `with_row_count`, install the documented Polars 1.x range in the active environment. [Installation](installation.html)
+
+Run01 matches the molecular and phenotype tables on a parsed accession key. The default uses the final underscore-delimited segment and averages multiple phenotype records per key. If your key is the entire observation ID, set `data.ecotype_regex` to `'^(.+)$'` in the Run01 YAML and pass it with `--config`. For repeated measurements, verify the intended biological mapping and group splits by that key. [Bulk input and configuration example](finetuning.html) · [Matching implementation](https://github.com/wangying608/deeptan/blob/3d1c56039aa602e19d929b433c7a701e09d4ab9e/DeepTAN_finetune/Bulk_DeepTAN_finetune/src/Run01_build_Bulk_DeepTAN_LitData.py)
+
 ## Which LitData path should I pass?
 
 | Operation | Expected path in the quick start | What to check |
@@ -76,6 +82,10 @@ During classification the weight helper explicitly excludes `bc` and replaces th
 | Context-specific network extraction | The selected Run01 context cache | Match its feature vocabulary, base checkpoint and Run02 checkpoint to the chosen context. |
 
 If the cache has only a test split, check whether it was built with `--onlytest`. For training, run the full optimizer in a fresh directory. If an expected observation is missing, inspect its ID and check that it retained usable molecular features after graph filtering. [Verify optimized splits](litdata.html) · [Fine-tuning](finetuning.html)
+
+## Why does CPU training stop in the pin-memory thread?
+
+The 0.1.1 base, tissue and cell training loaders request pinned memory explicitly. If PyTorch raises a device or pinned-memory allocator error at the first CPU batch, use the CPU launcher in the training guide. It switches off pinning on the training loader during that run. For tiny datasets also choose a batch size that yields at least one full training batch. [CPU training commands](training.html#train-with-the-cpu-build)
 
 ## Why does deeptan-predict fail with map_location or save_h5?
 

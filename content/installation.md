@@ -4,7 +4,7 @@ Set up the Python package for model training and the Rust program used to constr
 
 ## Choose an environment
 
-Use a Linux x86-64 machine with Git, a C/C++ build toolchain and a stable Rust toolchain with Cargo. For GPU training, the NVIDIA driver must support the CUDA 12.8 PyTorch build. A CPU build is also available for small examples. Python 3.11 is used throughout this guide. DeepTAN declares Python 3.10 through 3.13 and pins PyTorch to 2.7.0. The Python version, PyTorch build and compiled PyTorch Geometric extensions must agree. [Package metadata](https://pypi.org/project/deeptan-network/0.1.1/) · [PyTorch builds](https://pytorch.org/get-started/previous-versions/) · [Install Rust](https://rustup.rs/)
+Use a Linux x86-64 machine with Git, a C/C++ build toolchain and a stable Rust toolchain with Cargo. For GPU training, the NVIDIA driver must support the CUDA 12.8 PyTorch build. CPU builds can run the data checks and small examples. For CPU-only model training, use the data-loader instructions in the [training guide](training.html#train-with-the-cpu-build). Python 3.11 is used throughout this guide. DeepTAN declares Python 3.10 through 3.13 and pins PyTorch to 2.7.0. The Python version, PyTorch build and compiled PyTorch Geometric extensions must agree. [Package metadata](https://pypi.org/project/deeptan-network/0.1.1/) · [PyTorch builds](https://pytorch.org/get-started/previous-versions/) · [Install Rust](https://rustup.rs/)
 
 Run the following in a shell where Conda is initialized. With an existing Python 3.11 installation, you can also create a virtual environment with `python3.11 -m venv .venv` and activate it with `source .venv/bin/activate`.
 
@@ -28,11 +28,13 @@ python -m pip install --only-binary=:all: \
   --find-links "https://data.pyg.org/whl/torch-2.7.0+$DEEPTAN_TORCH_BUILD.html" \
   pyg_lib torch_scatter torch_sparse torch_cluster torch_spline_conv
 
-python -m pip install 'deeptan-network==0.1.1'
+python -m pip install 'deeptan-network==0.1.1' 'polars>=1.30,<2'
 python -m pip check
 ```
 
 `deeptan-network` is the distribution name on PyPI. Python code imports `deeptan`. Read the installed distribution version with `importlib.metadata`. The package's internal `__version__` still reports 0.1.0 in the 0.1.1 wheel.
+
+For this release, keep Polars in the 1.x series when running the bulk workflow. Its target loader calls `with_row_count`, an API removed in Polars 2. The install command above selects a compatible version. [Bulk target loader](https://github.com/wangying608/deeptan/blob/3d1c56039aa602e19d929b433c7a701e09d4ab9e/DeepTAN_finetune/Bulk_DeepTAN_finetune/src/Run01_build_Bulk_DeepTAN_LitData.py#L949-L992)
 
 ## Get the source and build mi2graph
 
@@ -63,6 +65,8 @@ import torch_sparse
 import torch_spline_conv
 from torch_scatter import scatter_add
 
+assert version("deeptan-network") == "0.1.1"
+assert torch.__version__.split("+")[0] == "2.7.0"
 print("DeepTAN", version("deeptan-network"), "PyTorch", torch.__version__)
 print("CUDA runtime", torch.version.cuda, "GPU available", torch.cuda.is_available())
 device = "cuda" if torch.version.cuda else "cpu"
@@ -70,7 +74,9 @@ if device == "cuda":
     assert torch.cuda.is_available(), "Check the driver and GPU visibility"
 values = torch.tensor([2.0, 3.0], device=device)
 groups = torch.tensor([0, 0], device=device)
-print("Scatter sum", scatter_add(values, groups, dim=0).item())
+result = scatter_add(values, groups, dim=0).item()
+assert result == 5.0
+print("Scatter sum", result)
 PY
 deeptan-litdata --help
 deeptan-fit --help

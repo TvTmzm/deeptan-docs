@@ -13,6 +13,8 @@ export const groups = [
   ]}
 ];
 export const repository = 'https://github.com/wangying608/deeptan';
+export const docsRepository = 'https://github.com/TvTmzm/deeptan-docs';
 export const revision = '3d1c56039aa602e19d929b433c7a701e09d4ab9e';
 export const release = '0.1.1';
-
+export const packageUrl = 'https://pypi.org/project/deeptan-network/';
+export const softwareDoi = '10.5281/zenodo.24622144';

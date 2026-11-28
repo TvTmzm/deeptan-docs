@@ -1,8 +1,9 @@
-import {cp, mkdir, readFile, writeFile} from 'node:fs/promises';
+import {copyFile, mkdir, readFile, writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {createRequire} from 'node:module';
-import {groups, release, revision} from './catalog.mjs';
+import {groups, packageUrl, release, repository, revision} from './catalog.mjs';
 import {esc, icon, head, header, nav, commonEnd, homepage} from './ui.mjs';
 
 const require = createRequire(import.meta.url);
@@ -10,27 +11,67 @@ const {marked} = await import(pathToFileURL(require.resolve('marked')).href);
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = path.join(root, 'dist');
 const pages = groups.flatMap(group => group.pages.map(([id,title]) => ({id,title,group:group.title})));
-const index = [];
+const searchIndex = [];
+const siteHome = new URL(process.env.DEEPTAN_SITE_URL || 'https://tvtmzm.github.io/deeptan-docs/');
+if (!['https:', 'http:'].includes(siteHome.protocol)) throw Error('DEEPTAN_SITE_URL must be an HTTP(S) URL.');
+if (!siteHome.pathname.endsWith('/')) siteHome.pathname += '/';
 const clean = html => html.replace(/<[^>]+>/g,' ').replace(/&(?:amp|quot|#39|lt|gt|nbsp);/g, x => ({'&amp;':'&','&quot;':'"','&#39;':"'",'&lt;':'<','&gt;':'>','&nbsp;':' '})[x]).replace(/\s+/g,' ').trim();
 const slug = title => title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
-const codeLanguages = {bash:'Shell',sh:'Shell',python:'Python',text:'Text',json:'JSON',yaml:'YAML',console:'Terminal'};
+const languages = {bash:'Shell',sh:'Shell',python:'Python',text:'Text',json:'JSON',yaml:'YAML',console:'Terminal'};
 const save = (name,body) => writeFile(path.join(out,name),body);
-const htmlPage = (id,title,desc,body) => head(title,desc)+'<body>'+header(id)+body+commonEnd(id)+'</body></html>\n';
+
+function pageHtml(id,title,description,body) {
+  const canonical = new URL(id === 'index' ? './' : id + '.html',siteHome);
+  return head(title,description,id,canonical.href) + `<body class="${id==='index'?'home-page':'article-page'}">` +
+    header(id) + body + commonEnd(id) + '</body></html>\n';
+}
+
+function pagerLink(other,label) {
+  if (!other) return '';
+  return `<a href="${other.id}.html"><span>${label}</span>${esc(other.title)} ${icon('right',16)}</a>`;
+}
+
+function article(id, title, lead, content, headings, position, group) {
+  const links = headings.filter(h=>h.level==='2').map(h=>`<a href="#${h.id}">${esc(h.title)}</a>`).join('');
+  return `<div class="doc-shell">
+<aside class="aside-nav"><nav aria-label="Documentation chapters">${nav(id)}</nav></aside>
+<main id="main" class="doc-body"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Docs</a><span aria-hidden="true">/</span><span>${esc(group)}</span></nav>
+<h1>${esc(title)}</h1><p class="doc-lead">${lead}</p><div class="doc-meta"><a href="${packageUrl}${release}/">Package v${release}</a><span aria-hidden="true">·</span><a href="${repository}/tree/${revision}">Source ${revision.slice(0,7)}</a></div>
+${links ? `<details class="mobile-toc"><summary>${icon('list',16)} On this page ${icon('chevron',15)}</summary><nav aria-label="Jump to section">${links}</nav></details>`:''}
+<article class="prose">${content}</article><nav class="page-pager" aria-label="Adjacent guides">${pagerLink(pages[position-1],'Previous guide')}${pagerLink(pages[position+1],'Next guide')}</nav></main>
+<aside class="toc" aria-label="On this page"><p>On this page</p>${links}</aside></div>`;
+}
 
 await mkdir(out,{recursive:true});
-await Promise.all(['assets','examples'].map(dir => cp(path.join(root,dir),path.join(out,dir),{recursive:true})));
+// Copy the public figures, fonts and reproducible examples by name.
+const publicFiles = {
+  assets: [
+    'styles.css','site.js','network-explorer.css','network-explorer.js',
+    'field-lines.svg','favicon.svg','framework.png','framework-preview.webp','seedling-network.svg',
+    'github-mark.svg','pypi-mark.png','inter-latin.woff2','stix-two-normal.woff2','stix-two-italic.woff2',
+    'DeepTAN-LICENSE.txt','Inter-OFL.txt','STIX-OFL.txt','Octicons-LICENSE.txt','Warehouse-LICENSE.txt'
+  ],
+  examples: ['deeptan-demo-inputs.zip','make_demo_inputs.py','seedling_graph.py']
+};
+for (const [dir, names] of Object.entries(publicFiles)) {
+  await mkdir(path.join(out,dir),{recursive:true});
+  await Promise.all(names.map(name=>copyFile(path.join(root,dir,name), path.join(out,dir,name))));
+}
+const documents = new Map();
 await save('.nojekyll','');
-const heroDescription = 'Scientific software for trait-aware gene network modeling. Install DeepTAN, prepare inputs, train the model, predict phenotypes and analyze networks.';
-await save('index.html',htmlPage('index','Trait-aware gene networks',heroDescription,homepage()));
-index.push({page:'Overview',title:'DeepTAN documentation',url:'index.html',body:heroDescription});
-for(const [i,page] of pages.entries()){
-  if(page.id==='index') continue;
+const heroDescription = 'DeepTAN documentation. Prepare omics data, learn trait-associated gene networks, predict phenotypes and explore gene associations.';
+documents.set('index.html',pageHtml('index','Trait-associated gene networks',heroDescription,homepage()));
+searchIndex.push({page:'Overview',title:'DeepTAN documentation',url:'index.html',body:heroDescription});
+searchIndex.push({page:'Overview',title:'Research resources',url:'index.html#resources',body:'GitHub source code, PyPI Python package and Zenodo software DOI.'});
+searchIndex.push({page:'Overview',title:'DeepTAN architecture',url:'index.html#framework',body:'Original framework diagram, guidance graphs, graph representation, reconstruction and inference.'});
+for (const [position,page] of pages.entries()) {
+  if (page.id==='index') continue;
   const md = (await readFile(path.join(root,'content',page.id+'.md'),'utf8')).replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');
   let html = marked.parse(md,{gfm:true});
   const first = html.match(/^<h1>([\s\S]+?)<\/h1>\s*<p>([\s\S]+?)<\/p>\s*/);
-  if(!first) throw Error('Expected an h1 and lead paragraph in '+page.id);
+  if (!first) throw Error('Expected an h1 and lead paragraph in '+page.id);
   html = html.slice(first[0].length);
-  const title = clean(first[1]), description=clean(first[2]);
+  const title=clean(first[1]), description=clean(first[2]);
   const headings=[], seen=new Map();
   html=html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g,(_,level,fragment)=>{
     const name=clean(fragment), base=slug(name)||'section', n=seen.get(base)||0;
@@ -39,20 +80,27 @@ for(const [i,page] of pages.entries()){
     headings.push({id,title:name,level});
     return `<h${level} id="${id}">${fragment}</h${level}>`;
   });
-  index.push({page:page.title,title,url:page.id+'.html',body:description});
+  searchIndex.push({page:page.title,title,url:page.id+'.html',body:description});
   const blocks=html.split(/<h[23] id="([^"]+)">[^]*?<\/h[23]>/);
   for(let j=1;j<blocks.length;j+=2){
     const h=headings.find(x=>x.id===blocks[j]);
-    index.push({page:page.title,title:h.title,url:page.id+'.html#'+h.id,body:clean(blocks[j+1])});
+    searchIndex.push({page:page.title,title:h.title,url:page.id+'.html#'+h.id,body:clean(blocks[j+1])});
   }
-  html=html.replace(/<pre><code(?: class="language-([^"]*)")?>([\s\S]*?)<\/code><\/pre>/g,(_,language='text',code)=>`<div class="code-block"><div class="code-tools"><span>${esc(codeLanguages[language]||language)}</span><button class="copy-code" type="button" aria-label="Copy code">${icon('copy',14)}<span>Copy</span></button></div><pre><code>${code}</code></pre></div>`).replace(/<table>[\s\S]*?<\/table>/g,table=>`<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">${table}</div>`);
-  const pagerLink=(other,word)=>other?`<a href="${other.id}.html"><span>${word}</span>${esc(other.title)}</a>`:'';
-  const body=`<div class="doc-shell"><aside class="aside-nav"><nav aria-label="Documentation">${nav(page.id)}</nav></aside><main id="main" class="doc-body"><div class="breadcrumbs"><a href="index.html">Docs</a><span class="sep">/</span><span>${esc(page.group)}</span></div><h1>${esc(title)}</h1><p class="doc-lead">${first[2]}</p><div class="doc-meta">PyPI ${release} &nbsp;·&nbsp; Source ${revision.slice(0,7)}</div><article class="prose">${html}</article><nav class="page-pager" aria-label="Adjacent guides">${pagerLink(pages[i-1],'Previous')}${pagerLink(pages[i+1],'Next')}</nav></main><aside class="toc" aria-label="On this page"><p>On this page</p>${headings.filter(h=>h.level==='2').map(h=>`<a href="#${h.id}">${esc(h.title)}</a>`).join('')}</aside></div>`;
-  await save(page.id+'.html',htmlPage(page.id,title,description,body));
+  html=html.replace(/<pre><code(?: class="language-([^"]*)")?>([\s\S]*?)<\/code><\/pre>/g,
+    (_,language='text',code)=>`<div class="code-block"><div class="code-tools"><span>${esc(languages[language]||language)}</span><button class="copy-code" type="button" aria-label="Copy code">${icon('copy',14)}<span aria-live="polite">Copy</span></button></div><pre><code>${code}</code></pre></div>`
+  ).replace(/<table>[\s\S]*?<\/table>/g,table=>`<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">${table}</div>`);
+  const body=article(page.id,title,first[2],html,headings,position,page.group);
+  documents.set(page.id+'.html',pageHtml(page.id,title,description,body));
 }
-await save('assets/search-index.js','window.DEEPTAN_SEARCH='+JSON.stringify(index).replaceAll('<','\\u003c')+';\n');
-const siteHome = new URL(process.env.DEEPTAN_SITE_URL || 'https://tvtmzm.github.io/deeptan-docs/');
-if (!['https:', 'http:'].includes(siteHome.protocol)) throw Error('DEEPTAN_SITE_URL must be an HTTP(S) URL.');
-if (!siteHome.pathname.endsWith('/')) siteHome.pathname += '/';
-await save('404.html',`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page unavailable · DeepTAN Docs</title><main style="max-width:36em;margin:12vh auto;padding:1.5em;font:1.1em/1.6 system-ui;color:#173e34"><h1>Page unavailable</h1><p>This documentation page could not be found.</p><p><a style="color:#166653" href="${esc(siteHome.href)}">Open the DeepTAN documentation</a></p></main></html>`);
-console.log(`Built ${pages.length} documentation pages and ${index.length} searchable entries.`);
+await save('assets/search-index.js','window.DEEPTAN_SEARCH='+JSON.stringify(searchIndex).replaceAll('<','\\u003c')+';\n');
+documents.set('404.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page unavailable · DeepTAN Docs</title><link rel="stylesheet" href="${esc(new URL('assets/styles.css',siteHome).href)}"></head><body><main class="error-page"><h1>Page unavailable</h1><p>This documentation page could not be found.</p><a class="button primary" href="${esc(siteHome.href)}">Open the DeepTAN documentation ${icon('right')}</a></main></body></html>`);
+// Version the shell and lazy index together so returning readers receive a matching set.
+const hash = createHash('sha256').update(JSON.stringify(searchIndex));
+for (const name of ['styles.css','site.js','network-explorer.css','network-explorer.js']) {
+  hash.update((await readFile(path.join(root,'assets',name),'utf8')).replace(/\r\n/g,'\n'));
+}
+const version = hash.digest('hex').slice(0,12);
+await Promise.all([...documents].map(([filename,html])=>save(filename,
+  html.replace(/(assets\/(?:styles\.css|site\.js|network-explorer\.(?:css|js)))(?=")/g, path=>path+'?v='+version)
+)));
+console.log(`Built ${pages.length} documentation pages and ${searchIndex.length} searchable entries.`);

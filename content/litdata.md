@@ -16,7 +16,7 @@ deeptan-litdata \
   --n_workers 2
 ```
 
-The repository's `python examples/run_04_litdata.py` accepts the same flags. Point each distinct combination of split, graph, targets and filters at a fresh output directory. Reuse that cache for training runs that change only model settings.
+The worker count above is a choice for the small simulated dataset. Adapt it to available memory, cores and input size. The repository's `python examples/run_04_litdata.py` accepts the same flags. Point each distinct combination of split, graph, targets and filters at a fresh output directory. Reuse that cache for training runs that change only model settings.
 
 ## What one sample contains
 
@@ -40,12 +40,12 @@ An observation with no usable nonzero features can return no graph. Inspect the 
 | `--trn_npz`, `--val_parquet`, `--tst_parquet` | Required | Training graph plus both held-out matrices. Keep the training graph's companion Parquet beside it. |
 | `--labels` | Omitted | A Parquet target table keyed by `bc` or `obs_names`. Use `bc` for the complete classification workflow. For supervised fitting, pass a matching target table. |
 | `--output_dir` | `.tmp_data_optimized` | Root where the optimizer writes split directories and metadata. |
-| `--thre_mi` | 0.01 | In each observation, edges above this threshold between available features help select nodes. The final induced subgraph includes original edges joining the selected nodes, so some edge weights may be below this value. |
+| `--thre_mi` | 0.01 | Applied after the Rust builder’s `--thremi` export filter. In each observation, edges above this threshold between available features help select nodes. The final induced subgraph includes original edges joining the selected nodes, so some edge weights may be below this value. |
 | `--in_feat` | All retained graph features | Feature-name list in the first column of a headered CSV. Intersects that list with the training graph vocabulary. |
 | `--in_obs` | All training observations | Parquet with an `obs_names` column. Exports the intersection with the training graph's observations. |
 | `--onlytest` | Off | Write test chunks and metadata only. The parser still requires all three input paths, and setup opens all three datasets. |
 | `--bs` | 8 | Raw data module batch size. The optimizer calls the sample getter individually. Set fit and prediction batch sizes in their respective commands. |
-| `--n_workers` | `NUM_THREADS` or 90% of CPU count rounded up | Number of conversion workers, capped at the configured thread count. Start with 1 or 2 on a memory-limited workstation. |
+| `--n_workers` | `NUM_THREADS` or 90% of CPU count rounded up | Number of conversion workers, capped at the configured thread count. Reduce workers if per-process memory usage exceeds the machine’s capacity. |
 
 Use `--in_obs` for a subset within an already valid training fold. Its filter is applied **after** reading the guidance graph and computing training feature statistics. For a new holdout, first rebuild the graph using only that fold's training data.
 
@@ -83,25 +83,30 @@ for name in ("trn", "val", "tst"):
     assert sample.x.shape[0] == len(sample.node_names)
     assert sample.edge_index.shape[0] == 2
     assert sample.edge_index.shape[1] == sample.edge_attr.numel()
-    print(name, len(ds), sample.obs_name, tuple(sample.x.shape))
+    print(name, len(ds), tuple(sample.x.shape))
 ```
 
 Pass the **cache root** to fitting so the trainer can open all splits and its metadata. For prediction with `deeptan.graph.recon.predict`, pass the **individual split directory**, such as `work/demo/litdata/tst`.
 
 ## Classification weights in held-out evaluations
 
-The fitting code calculates classification weights from the cached `label_onehot.parquet`. The optimizer initially copies the entire supplied target table, including rows for validation and test. If evaluation requires weights learned exclusively from training data, keep the full target table for serializing graphs, then save a training-only weight table at the cached pathname before fitting. The example below uses all training observations in the graph. If you passed `--in_obs`, intersect those training IDs with the export subset as well.
+The fitting code calculates classification weights from the cached `label_onehot.parquet`. The optimizer initially copies the entire supplied target table, including rows for validation and test. For held-out evaluation, keep the full target table when serializing graphs, then write a training-only table for class-weight estimation. The example uses the IDs actually serialized in `trn/`, so it also works with `--in_obs` or samples omitted during conversion.
 
 ```python
+from pathlib import Path
 import polars as pl
+from litdata import StreamingDataset
 
+root = Path("work/demo/litdata")
 labels = pl.read_parquet("work/demo/labels.parquet")
-train_ids = pl.read_parquet("work/demo/guide.parquet", columns=["obs_names"])
-weights_input = labels.join(train_ids.rename({"obs_names": "bc"}), on="bc", how="semi")
+training = StreamingDataset(str(root / "trn"))
+train_ids = pl.DataFrame({"bc": [sample.obs_name for sample in training]})
+assert train_ids.height and train_ids["bc"].n_unique() == train_ids.height
+weights_input = labels.join(train_ids, on="bc", how="semi")
 assert weights_input.height == train_ids.height
-weights_input.select(labels.columns).write_parquet("work/demo/litdata/label_onehot.parquet")
+weights_input.select(labels.columns).write_parquet(root / "label_onehot.parquet")
 ```
 
-This changes the rows used for class-frequency estimation. Each held-out graph already carries the original matching target for scoring. Check that all scored classes have training examples. The upstream one-hot helpers reserve a final `ct_unknown` column, and the weight calculator assigns the final column the mean class count before inversion. Regression fitting skips the class-weight step.
+This changes the rows used for class-frequency estimation. Each held-out graph already carries the original matching target for scoring. Check that all scored classes have training examples. The upstream one-hot helpers reserve a final `ct_unknown` column. The weighting routine replaces the final count with the mean of the counts before inversion. An integer count array truncates a fractional mean. Check for zero effective counts when studying very rare classes. Regression fitting skips the class-weight step.
 
 See the [optimizer entry point](https://github.com/wangying608/deeptan/blob/3d1c56039aa602e19d929b433c7a701e09d4ab9e/src/deeptan/cli/deeptan_litdata.py), [sample graph constructors](https://github.com/wangying608/deeptan/blob/3d1c56039aa602e19d929b433c7a701e09d4ab9e/src/deeptan/utils/data.py) and [fit-time class weighting](https://github.com/wangying608/deeptan/blob/3d1c56039aa602e19d929b433c7a701e09d4ab9e/src/deeptan/graph/model.py).

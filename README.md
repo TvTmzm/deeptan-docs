@@ -1,10 +1,10 @@
 # DeepTAN documentation
 
-English user and developer documentation for the DeepTAN scientific software. The reference release is [deeptan-network 0.1.1](https://pypi.org/project/deeptan-network/0.1.1/) and the repository examples are pinned to [3d1c560](https://github.com/wangying608/deeptan/tree/3d1c56039aa602e19d929b433c7a701e09d4ab9e). The chapter sources are in `content/`. The home page, layouts and navigation are in `scripts/`. The site runs entirely from `dist/` with local assets and a local search index.
+[Read the documentation](https://tvtmzm.github.io/deeptan-docs/) for [DeepTAN](https://github.com/wangying608/deeptan), a deep learning toolkit for trait-associated gene networks. The guides cover [deeptan-network 0.1.1](https://pypi.org/project/deeptan-network/0.1.1/) and [source revision 3d1c560](https://github.com/wangying608/deeptan/tree/3d1c56039aa602e19d929b433c7a701e09d4ab9e). The [versioned Zenodo record](https://doi.org/10.5281/zenodo.24622144) archives the software.
 
 ## Build and preview
 
-Use Node.js 22 or newer with npm:
+Use Node.js 22 or newer with npm. From this directory, run
 
 ```sh
 npm ci
@@ -12,22 +12,25 @@ npm run build
 python -m http.server 8000 --directory dist
 ```
 
-Open `http://localhost:8000/`. Each guide has a flat relative URL and can also be opened directly from disk. Update the search index by rebuilding. The `examples/` directory contains the quick-start dataset, its generator and the seedling graph generator. A site build does not require DeepTAN, an accelerator or access to the biological data.
+Open `http://localhost:8000/`. The build generates static pages, a local search index and a self-contained asset directory. Fonts, figures and scripts are served by the documentation site. Building the site requires neither DeepTAN nor a biological dataset.
 
-## Publish on GitHub Pages
+## Edit and publish
 
-On the documentation repository, select **Settings → Pages → Build and deployment → Source → GitHub Actions**. The **Publish documentation** workflow builds the site on pushes to `main` and on manual dispatch. It publishes `dist/`, using the base URL supplied by GitHub Pages. The default project address is [DeepTAN Docs](https://tvtmzm.github.io/deeptan-docs/).
+- Edit the Markdown chapters in `content/`. Their IDs, ordering and reference software version are in `scripts/catalog.mjs`. Heading text determines section URLs.
+- The homepage and shared layouts are in `scripts/ui.mjs`. Site-wide styles are in `assets/styles.css`. The homepage network has its own drawing in `scripts/network-figure.mjs` and small interaction and style files in `assets/`.
+- For a new public download or figure, record the source and how it was generated, then add its filename to `publicFiles` in `scripts/build.mjs`. Keep working data outside the website repository. The downloadable practice dataset can be regenerated with `examples/make_demo_inputs.py`.
+- Preview changes and merge to `main` in [the documentation repository](https://github.com/TvTmzm/deeptan-docs). The [Publish documentation workflow](https://github.com/TvTmzm/deeptan-docs/actions/workflows/pages.yml) builds and publishes `dist/` at the existing Pages address. In **Settings → Pages**, the deployment source is **GitHub Actions**.
 
-For routine updates, edit a chapter under `content/`, review the changes in a pull request and merge to `main`. Check **Actions → Publish documentation** to confirm the deployment. The scientific software source is maintained in [wangying608/deeptan](https://github.com/wangying608/deeptan).
+## Scientific content and data provenance
 
-## Maintain the scientific content
+The home network is a fixed, simulated undirected graph. Its layout, connections and moving particles illustrate how to explore neighbors. The seedling case study uses a separate, reproducible figure derived from the [authors’ public seedling data](https://github.com/wangying608/deeptan/tree/3d1c56039aa602e19d929b433c7a701e09d4ab9e/data). The case page identifies the source and selection rule and links the [figure generator](examples/seedling_graph.py). It describes co-detection separately from learned DeepTAN associations.
 
-When the software changes, compare the new wheel’s console entry points, argparse options and function signatures against the pinned checkout. Check example data schemas, command names in each context folder, and which checkpoints are distributed. Run the end-to-end toy example on the target Linux environment, including checkpoint-backed prediction, before documenting a new release. A successful static build only verifies the documentation build.
+All four Parquet tables in `examples/deeptan-demo-inputs.zip` are simulated. The table checks, readback examples and illustrative command settings teach the file contracts. Dataset splits, identifiers, hardware settings and biological analysis thresholds for a new project depend on that project’s data and research question. The bulk case demonstrates the target transformation on the released phenotype tables without displaying individual records.
 
-The four example Parquets were generated and reopened to check split membership, field types, feature count and one-hot labels. The seedling graph was computed from the public H5AD. Its caption and case study explicitly describe the co-detection calculation. The public flowering-time tables were inspected for schema, row count and transformation. The published command definitions and the quick-start HDF5 readback were checked against 0.1.1. Installation of the complete scientific stack, model fitting and prediction from a trained checkpoint were not exercised on the Windows documentation build host.
+When documenting a new software release, check the wheel’s entry points and signatures, repository scripts, configuration paths and distributed checkpoints. Checkpoint-backed training, prediction and transfer require a compatible scientific runtime and model artifacts.
 
-## Asset sources
+## Asset credits
 
-- The architecture illustration is [the original framework figure](https://github.com/wangying608/deeptan/blob/3d1c56039aa602e19d929b433c7a701e09d4ab9e/assets/deeptan_framework.png) from the DeepTAN authors’ public repository. Its upstream license is included in `assets/DeepTAN-LICENSE.txt`.
-- The seedling network illustration is generated by `examples/seedling_graph.py` from the authors’ public seedling data. Regeneration instructions and the selection method are on the case-studies page.
-- Inter is distributed under the SIL Open Font License. The license is in `assets/Inter-OFL.txt`.
+- The [original framework figure](https://github.com/wangying608/deeptan/blob/3d1c56039aa602e19d929b433c7a701e09d4ab9e/assets/deeptan_framework.png) is from the DeepTAN authors. The site uses a smaller WebP preview and provides the original PNG. Its source license is in `assets/DeepTAN-LICENSE.txt`.
+- [STIX Two Text](https://github.com/stipub/stixfonts) and [Inter](https://github.com/rsms/inter) are self-hosted under the SIL Open Font License. See `assets/STIX-OFL.txt` and `assets/Inter-OFL.txt`.
+- The GitHub mark is from [Primer Octicons](https://github.com/primer/octicons/blob/main/icons/mark-github-24.svg). The PyPI mark is from [PyPI Warehouse](https://github.com/pypi/warehouse/blob/main/warehouse/static/images/logo-small.svg). Their source licenses are included in `assets/Octicons-LICENSE.txt` and `assets/Warehouse-LICENSE.txt`.

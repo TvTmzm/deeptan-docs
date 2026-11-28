@@ -1,4 +1,8 @@
-"""Generate the small, synthetic expression dataset used in the DeepTAN quick start."""
+"""Generate the simulated molecular measurements and labels for the DeepTAN quick start.
+
+All sample IDs, features and signals are created locally from a fixed seed. The
+split sizes and signal settings reproduce this download for a software check.
+"""
 
 import argparse
 import random

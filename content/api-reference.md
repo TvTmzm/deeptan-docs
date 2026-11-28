@@ -21,7 +21,7 @@ from deeptan.utils.data import read_nmic_npz
 scores, edges, matrix, kept, obs_ids, features = read_nmic_npz("work/demo/guide.npz")
 assert edges.shape[0] == 2 and edges.shape[1] == len(scores)
 assert matrix.shape[0] == len(obs_ids)
-print(matrix.shape, edges.shape, obs_ids[:3], features[:3])
+print("measurement shape", matrix.shape, "edge-index shape", edges.shape)
 ```
 
 For `DeepTANDataModule`, `files` must have exactly `trn`, `val` and `tst` keys. Training takes an NPZ path, while validation and test take measurement Parquets. `specify_features` accepts a list of names or a header-bearing CSV. The direct constructor’s threshold default differs from the conversion CLI’s 0.01. [LitData guide](litdata.html)
@@ -30,7 +30,7 @@ For `DeepTANDataModule`, `files` must have exactly `trn`, `val` and `tst` keys. 
 
 | Callable in `deeptan.graph.model` | Purpose and arguments | Return or artifact |
 | --- | --- | --- |
-| `DeepTAN.forward(batch)` | A PyTorch Geometric data object with node feature values `x`, global feature indices in `node_names`, `edge_index` and observation names. Batched graphs also have a `batch` vector. | Dictionary of embeddings, reconstructions, predicted labels, loss selections and observation names. |
+| `DeepTAN.forward(batch)` | A PyTorch Geometric data object with node feature values `x`, feature-name strings in `node_names` that the encoder maps to vocabulary indices, `edge_index` and observation names. Batched graphs also have a `batch` vector. | Dictionary of embeddings, reconstructions, predicted labels, loss selections and observation names. |
 | `train_model(model, datamodule, es_patience, max_epochs, min_epochs, log_dir, accumulate_grad_batches=4, accelerator="auto", devices="auto", fast_dev_run=False)` | Fit a configured Lightning module, monitor validation loss and test the selected checkpoint. | Best validation score when available, and artifacts in `log_dir`. |
 | `DeepTANTune(args, existing_model_path=None, focus=None)` | The configuration dictionary supplies the LitData and model/trainer settings. The fit CLI constructs a compatible dictionary. | Tuning controller. Its `optimize(n_trials=100, n_jobs=1)` method runs an Optuna search. The CLI passes its own trial default of 30. |
 
@@ -64,7 +64,7 @@ The file’s `/metadata` group contains the node-name mapping, target dimension 
 
 ## Evaluate aligned predictions
 
-`RegressionMetricsCalculator(true_array, pred_array)` in `deeptan.utils.metrics` expects two arrays of identical shape, with observations in rows and features in columns. `calculate_sample_metrics()` aggregates along features for each observation. `calculate_feature_metrics()` aggregates across observations for each feature. `calculate_all_metrics()` returns a dictionary that also includes an `averaged` Polars summary. For a single quantitative trait, evaluate agreement **across** held-out observations. A per-sample correlation with only one trait value has no interpretation.
+`RegressionMetricsCalculator(true_array, pred_array)` in `deeptan.utils.metrics` expects two arrays of identical shape, with observations in rows and features in columns. `calculate_sample_metrics()` aggregates along features for each observation. `calculate_feature_metrics()` aggregates across observations for each feature. `calculate_all_metrics()` returns a dictionary that also includes an `averaged` Polars summary. For a single quantitative trait, keep the arrays two-dimensional (observations × one target) and use `calculate_feature_metrics()` to evaluate **across** held-out observations. The per-row Pearson calculation in `calculate_sample_metrics()` and `calculate_all_metrics()` requires at least two values per row. Correlations also require variability in both series.
 
 `MulticlassMetricsCalculator(true_labels, pred_probs, label_names)` takes a two-dimensional one-hot target array and a probability matrix with matching columns. The implementation applies `argmax(axis=1)` to the supplied targets. Convert model logits to probabilities across columns before calling `calculate_metrics()`, which returns a metrics dictionary and confusion matrix. Include every evaluation class needed for a requested multiclass metric. [Metric implementations](https://github.com/wangying608/deeptan/blob/3d1c56039aa602e19d929b433c7a701e09d4ab9e/src/deeptan/utils/metrics.py) · [Interpreting predictions](prediction.html)
 

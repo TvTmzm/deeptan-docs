@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 570" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <path id="curve" d="M-110 164C84 154 107 17 257 3S515 77 704 12 1026-76 1190 20 1390 109 1612 43"/>
+    <path id="sweep" d="M360 633c162-115 231-20 405-91s219-185 416-166 232 158 412 109"/>
+  </defs>
+  <g stroke="#527f77" stroke-width=".9" opacity=".32">
+    <use href="#curve"/><use href="#curve" y="-9"/><use href="#curve" y="-19"/><use href="#curve" y="-30"/><use href="#curve" y="-42"/><use href="#curve" y="-55"/><use href="#curve" y="-69"/><use href="#curve" y="-84"/>
+  </g>
+  <g stroke="#6e858a" stroke-width=".9" opacity=".25">
+    <use href="#sweep"/><use href="#sweep" y="9"/><use href="#sweep" y="19"/><use href="#sweep" y="30"/><use href="#sweep" y="42"/><use href="#sweep" y="55"/><use href="#sweep" y="69"/><use href="#sweep" y="84"/>
+  </g>
+</svg>

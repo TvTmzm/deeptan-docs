@@ -14,7 +14,7 @@ Build the graph independently for each training fold. All samples in the input P
 
 Use the `mi2graph` executable from the repository version documented here. To install its command from a pinned repository checkout, run `cargo install --locked --path mi2graph` in the repository root, with a current Rust toolchain and Cargo's binary directory on your path.
 
-Run the command below with the [quick-start](quickstart.html) measurement files.
+The command below uses the simulated [quick-start](quickstart.html) measurements. Its feature cap matches that download.
 
 ```bash
 mi2graph \
@@ -42,11 +42,11 @@ Supply an extensionless output prefix. A first run writes `work/demo/guide.npz` 
 | `--stepwin`, `--stepsli` | 0.07, 0.07 | Window-size increment and sliding increment as fractions of the sample count. |
 | `--threads`, `-t` | 0 | Auto-detect available parallelism and reserve one thread on hosts with more than two. A positive value caps the allocation. |
 
-The builder requires more than 10 training observations. Choose `0 < minwin < maxwin < 1`. After multiplication by the observation count and rounding, the minimum window must include at least two observations and each step must be at least one. For a small pilot, the default ratios are a better starting point than the 0.01 window in the repository's large-data shell example.
+The builder requires more than 10 training observations. Choose `0 < minwin < maxwin < 1`. After multiplication by the observation count and rounding, the minimum window must include at least two observations and each step must be at least one. Choose window fractions for the training sample count so the integer windows and increments are valid.
 
 The example leaves `--chksim` disabled. In this revision, remapping removed feature pairs can fail when their indices are absent from the retained feature map. If the optional pass exits with an `Option::unwrap()` error, rebuild under a new prefix with the flag omitted. For an analysis that requires redundancy filtering, apply a documented selection to training data upstream and carry that feature set into validation and test.
 
-Pair scoring evaluates `F × (F − 1) / 2` pairs after feature filtering. At 5,000 features this is 12,497,500 pairs, before accounting for sliding windows. Use a modest feature cap to estimate wall time and memory, then choose the final setting with training and validation data. NMIC describes statistical dependence. Assigning biological direction or mechanism requires additional evidence.
+Pair scoring evaluates `F × (F − 1) / 2` pairs after feature filtering. Use a modest feature cap to estimate wall time and memory, then choose the final setting with training and validation data. NMIC describes statistical dependence. Assigning biological direction or mechanism requires additional evidence.
 
 ## Inspect the exported graph
 
@@ -77,9 +77,7 @@ with np.load("work/demo/guide.npz") as g:
     assert names[1:] == [features[i] for i in feature_ids]
     assert set(names[1:]) <= set(held)
     assert np.isin(pairs, feature_ids).all()
-    left, right = pairs[0]
-    print(len(feature_ids), "features;", len(scores), "pairs")
-    print(features[left], features[right], float(scores[0]))
+    print(len(feature_ids), "retained features and", len(scores), "exported pairs")
 ```
 
 Next, [optimize the splits with LitData](litdata.html). For implementation details see the [CLI definitions](https://github.com/wangying608/deeptan/blob/3d1c56039aa602e19d929b433c7a701e09d4ab9e/mi2graph/src/main.rs), [pair scoring](https://github.com/wangying608/deeptan/blob/3d1c56039aa602e19d929b433c7a701e09d4ab9e/mi2graph/src/mutualinfo.rs) and [file writer](https://github.com/wangying608/deeptan/blob/3d1c56039aa602e19d929b433c7a701e09d4ab9e/mi2graph/src/lib.rs).

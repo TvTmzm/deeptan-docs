@@ -1,6 +1,6 @@
 # Quick start
 
-Build a guidance graph, train a joint reconstruction and classification model, and read its held-out predictions. The downloadable example has 72 synthetic observations, 32 molecular features and three balanced classes. It illustrates the file formats and the software workflow. For biological datasets and published endpoints, see the [application cases](case-studies.html).
+Build a guidance graph, train a joint reconstruction and classification model, and read its held-out predictions. All identifiers, molecular measurements and labels in this download are simulated. Its 72 observations, 32 features and three balanced classes provide a small, reproducible check of the software workflow. The [application cases](case-studies.html) cover publicly released biological inputs.
 
 ## Get the example inputs
 
@@ -32,7 +32,7 @@ mi2graph \
   --nfeat 32 --thremi 0.05 --threads 2
 ```
 
-Look for `guide.npz` and `guide.parquet`. DeepTAN reads both, so keep the files under the same basename. When repeating the graph build, choose a fresh prefix and pass its actual NPZ filename to the next command.
+These feature, score and thread settings apply to this simulated example. For a study, choose a feature cap and score threshold on the training data and allocate threads to fit your machine. Look for `guide.npz` and `guide.parquet`. DeepTAN reads both, so keep the files under the same basename. When repeating the graph build, choose a fresh prefix and pass its actual NPZ filename to the next command.
 
 ## Convert each split into observation graphs
 
@@ -47,11 +47,23 @@ deeptan-litdata \
   --output_dir work/demo/litdata --n_workers 1
 ```
 
-In `work/demo/litdata/`, each of `trn/`, `val/` and `tst/` should contain an `index.json` and data chunks. The parent directory holds `others2save.json`, `others2save.pkl` and `label_onehot.parquet`. Training and prediction need these files together.
+In `work/demo/litdata/`, each of `trn/`, `val/` and `tst/` should contain an `index.json` and data chunks. The parent directory holds `others2save.json`, `others2save.pkl` and `label_onehot.parquet`. Training and prediction need these files together. The optimizer has already attached the full target rows to their respective graphs. Before this classification fit, limit the cached table used to estimate class weights to the training observations. This keeps validation and test class frequencies out of the training objective. [Class-weight handling for filtered studies](litdata.html#classification-weights-in-held-out-evaluations)
+
+```bash
+python - <<'PY'
+import polars as pl
+
+labels = pl.read_parquet("work/demo/labels.parquet")
+train_ids = pl.read_parquet("work/demo/guide.parquet", columns=["obs_names"]).rename({"obs_names": "bc"})
+training_labels = labels.join(train_ids, on="bc", how="semi")
+assert training_labels.height == train_ids.height
+training_labels.select(labels.columns).write_parquet("work/demo/litdata/label_onehot.parquet")
+PY
+```
 
 ## Fit the model
 
-This command fits both objectives on one visible GPU. The batch size of six divides the training split into eight batches. Lightning monitors validation loss, saves the best checkpoint and evaluates it on the test split. The default training window is 3 to 50 epochs, with early stopping after five validation checks without improvement. [Training options and CPU configuration](training.html)
+This command fits both objectives on one visible GPU. The example batch size divides this synthetic training set evenly. Choose the batch size for your GPU memory and data when preparing another fit. Lightning monitors validation loss, saves the best checkpoint and evaluates it on the test split. The default training window is 3 to 50 epochs, with early stopping after five validation checks without improvement. [Training options](training.html)
 
 ```bash
 deeptan-fit \
@@ -61,7 +73,7 @@ deeptan-fit \
 
 The final log prints **Best model path**. Keep `best_model.ckpt` in its run directory alongside `version_0/`. The next command assumes one completed run in `work/demo/runs/`.
 
-With the CPU installation, use `--accelerator cpu --devices auto` in the fit command. The prediction code below loads the checkpoint onto CPU memory and lets Lightning select the available runtime device.
+For CPU-only training, follow the release-specific data-loader instructions in the training guide. The prediction call below loads the checkpoint onto CPU memory and lets Lightning select the available runtime device. [CPU-only training](training.html#train-with-the-cpu-build)
 
 ## Predict on the held-out observations
 
@@ -100,7 +112,8 @@ with h5py.File("work/demo/results/test.h5", "r") as f:
     meta = f["metadata"]
     classes = [name for name in meta["label_names"].asstr()[:] if name != "bc"]
     n_features = len(meta["dict_node_names"])
-    for name in sorted(k for k in f if k.startswith("batch_")):
+    batch_names = (k for k in f if k.startswith("batch_"))
+    for name in sorted(batch_names, key=lambda k: int(k.split("_")[-1])):
         batch = f[name]
         ids = batch["obs_name"].asstr()[:]
         observed.extend(ids)

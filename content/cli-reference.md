@@ -16,7 +16,7 @@ print_sc_h5 --path data/tissue_finetune/seedling/seedling_finetune.h5ad
 deeptan-fit --help
 ```
 
-The inspection command can also request a UMAP plot when `Orig.ident` exists in AnnData. For pickle conversion, a single file defaults to a sibling `.h5`. In directory mode with an explicit destination, prepare that directory and ensure input basenames are unique. New predictions already use HDF5. [Inspection command](https://github.com/wangying608/deeptan/blob/3d1c56039aa602e19d929b433c7a701e09d4ab9e/src/deeptan/cli/print_sc_h5.py)
+The example uses the public seedling H5AD. The inspection command prints observation and feature annotations and can request a UMAP plot when `Orig.ident` exists. For a dimension-only summary of your own H5AD, open it with `anndata.read_h5ad(path, backed="r")`, read its `shape` and close its file handle. For pickle conversion, a single file defaults to a sibling `.h5`. In directory mode with an explicit destination, prepare that directory and ensure input basenames are unique. New predictions already use HDF5. [Inspection command](https://github.com/wangying608/deeptan/blob/3d1c56039aa602e19d929b433c7a701e09d4ab9e/src/deeptan/cli/print_sc_h5.py)
 
 ## mi2graph
 
@@ -47,7 +47,7 @@ Run a baseline fit or an Optuna search. The complete command and checkpoint disc
 | --- | --- | --- |
 | `--litdata` / `--data` | Unset | Parent of `trn`, `val`, `tst` and metadata. Supply for a fit. |
 | `--em` | Empty | Existing compatible model checkpoint. An empty value initializes a model. |
-| `--focus` | `None` | Goal for checkpoint training. Accepted strings include `recon`, `label`, `recon_and_freeze` and `label_and_freeze`. |
+| `--focus` | `None` | Training objective for a newly initialized or checkpoint-based fit. Accepted strings include `recon`, `label`, `recon_and_freeze` and `label_and_freeze`. |
 | `--is_regression` / `--ir` | Off | Select a numeric phenotype task. Classification uses target columns for the classes. |
 | `--log_dir` / `--logdir` | `.tmp_logs_tune` | Root for training artifacts. |
 | `--bs` | 8 | Observation graphs per batch. |
