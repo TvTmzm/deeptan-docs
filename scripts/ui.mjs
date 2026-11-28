@@ -44,7 +44,6 @@ export function header(id) {
 <header class="site-header"><div class="header-inner">${brand()}<a href="index.html" class="docs-word">Documentation</a>
 <nav class="toplinks" aria-label="Main navigation">${siteSections(id)}</nav>
 <div class="header-actions"><button class="search-open" type="button" aria-label="Search documentation">${icon('search')}<span>Search docs</span><kbd>/</kbd></button>
-<button class="motion-toggle" type="button" data-motion-toggle hidden aria-label="Pause decorative motion" aria-pressed="false" title="Pause motion"><svg class="motion-pause" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7.5 5v10m5-10v10"/></svg><svg class="motion-play" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m7 5 8 5-8 5z"/></svg></button>
 <button class="mobile-menu" type="button" aria-label="Open documentation menu" aria-expanded="false" aria-controls="mobile-drawer">${icon('menu',21)}</button></div></div></header><noscript><details class="offline-nav"><summary>Browse the documentation</summary><nav aria-label="Documentation pages">${nav(id)}</nav></details></noscript>`;
 }
 

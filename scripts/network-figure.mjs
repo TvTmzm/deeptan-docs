@@ -103,7 +103,6 @@ function renderNode(node, index) {
 }
 
 export function renderNetworkFigure() {
-  const options = nodes.map((_,i) => `<option value="${i+1}">${gene(i+1)}</option>`).join('');
   return `<figure class="gene-network" data-gene-network aria-labelledby="nx-title">
     <figcaption class="nx-visually-hidden" id="nx-title">Illustration of gene associations using simulated data</figcaption>
     <div class="nx-surface">
@@ -111,6 +110,7 @@ export function renderNetworkFigure() {
         <title id="nx-svg-title">Simulated undirected associations among genes</title>
         <desc id="nx-desc">Nodes represent simulated genes and colors identify four illustrative groups. An edge joins an associated pair. More connected genes have larger nodes.</desc>
         <g class="nx-guide" aria-hidden="true">
+          <path class="nx-axis" d="M42 301H635m-47 34V24M42 296v10m90-8v6m90-6v6m90-6v6m90-6v6m90-6v6m133-8v10M584 59h8m-8 60h8m-8 60h8m-8 60h8"/>
           <path class="nx-orbit" d="M7 281Q151 38 386 18T639 177M58 329q198 63 397-24t167-243"/>
           <path d="M11 297v-27m-12 13h24m564 47v-23m-11 12h22M522 52v-22m-11 11h22M208 132v-15m-7 7h14"/>
           <circle class="nx-marker" cx="208" cy="124" r="5"/><circle class="nx-marker" cx="522" cy="41" r="7"/>
@@ -122,9 +122,8 @@ export function renderNetworkFigure() {
       </svg>
     </div>
     <div class="nx-footer">
-      <div class="nx-readout"><strong data-nx-name>Simulated gene associations</strong><span data-nx-detail>Larger nodes have more connections.</span></div>
+      <div class="nx-readout"><strong data-nx-name></strong><span data-nx-detail></span></div>
       <div class="nx-controls" hidden>
-        <label class="nx-picker"><span class="nx-visually-hidden">Inspect a simulated gene</span><select data-nx-select><option value="">Choose gene</option>${options}</select><svg width="11" height="8" viewBox="0 0 11 8" fill="none" aria-hidden="true"><path d="m1.5 2 4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg></label>
         <button class="nx-reset" data-nx-reset type="button" title="Reset network" aria-label="Reset network" disabled><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.3 8a6 6 0 1 1 0 4 M4 3.8v4.5h4.5" stroke-width="1.5"/></svg></button>
       </div>
       <span id="nx-keyboard" class="nx-visually-hidden">Use the arrow keys to move between genes. Shift and an arrow key move the focused gene. Press Enter to select it and Escape to clear the selection.</span>

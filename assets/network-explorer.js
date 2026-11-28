@@ -1,20 +1,13 @@
 (() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const motionButton = document.querySelector('[data-motion-toggle]');
-  const motionKey = 'deeptan-motion';
+  const MOTION_RATE = 1.5;
   const scenes = new Map();
-  let preference = null;
-  let paused;
   let frame = 0;
   let previousTime = 0;
   let leaving = false;
 
-  function readPreference() {
-    try { preference = localStorage.getItem(motionKey); } catch { preference = null; }
-  }
-
   function canAnimate() {
-    return !paused && !leaving && !document.hidden;
+    return !reducedMotion.matches && !leaving && !document.hidden;
   }
 
   function tick(now) {
@@ -23,8 +16,9 @@
     previousTime = now;
     for (const scene of scenes.values()) {
       if (!scene.visible) continue;
-      scene.time += step;
-      scene.draw(scene.time, step);
+      scene.elapsed += step;
+      // Advance the motion timeline without increasing the redraw frequency.
+      scene.draw(scene.elapsed, scene.elapsed * MOTION_RATE);
     }
     schedule();
   }
@@ -40,13 +34,7 @@
   }
 
   function updateMotion() {
-    paused = preference === 'paused' || (preference !== 'playing' && reducedMotion.matches);
-    document.documentElement.toggleAttribute('data-motion-paused', paused);
-    if (motionButton) {
-      motionButton.hidden = false;
-      motionButton.setAttribute('aria-pressed', String(paused));
-      motionButton.title = paused ? 'Play background motion' : 'Pause background motion';
-    }
+    document.documentElement.toggleAttribute('data-motion-paused', reducedMotion.matches);
     if (!canAnimate()) for (const scene of scenes.values()) scene.stop?.();
     schedule();
   }
@@ -61,20 +49,20 @@
   }) : null;
 
   function animate(element, draw, stop) {
-    scenes.set(element, {draw, stop, time: 0, visible: !observer});
+    scenes.set(element, {draw, stop, elapsed: 0, visible: !observer});
     observer?.observe(element);
   }
 
   function animateAmbient(element, index) {
     const layers = [...element.querySelectorAll('[data-nx-ambient-layer]')];
     let paintedAt = 0;
-    animate(element, time => {
-      if (time - paintedAt < 39) return;
-      paintedAt = time;
+    animate(element, (elapsed, motionTime) => {
+      if (elapsed - paintedAt < 39) return;
+      paintedAt = elapsed;
       for (const [layerIndex, layer] of layers.entries()) {
         const phase = 1.1 * (layerIndex + index);
-        const x = 7.5 * (Math.sin(time / (2200 + 340 * layerIndex) + phase) - Math.sin(phase));
-        const y = 5.5 * (Math.sin(time / (2780 + 240 * layerIndex) + phase) - Math.sin(phase));
+        const x = 7.5 * (Math.sin(motionTime / (2200 + 340 * layerIndex) + phase) - Math.sin(phase));
+        const y = 5.5 * (Math.sin(motionTime / (2780 + 240 * layerIndex) + phase) - Math.sin(phase));
         layer.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')');
       }
     });
@@ -83,7 +71,6 @@
   function initExplorer(root) {
     const svg = root.querySelector('.nx-map');
     const controls = root.querySelector('.nx-controls');
-    const picker = root.querySelector('[data-nx-select]');
     const reset = root.querySelector('[data-nx-reset]');
     const name = root.querySelector('[data-nx-name]');
     const detail = root.querySelector('[data-nx-detail]');
@@ -135,7 +122,7 @@
     let near = null;
     let pulseNode = null;
     let pulseUntil = 0;
-    let time = 0;
+    let motionTime = 0;
     let paintedAt = 0;
     const dots = Array.from({length: 14}, () => {
       const dot = document.createElementNS(svg.namespaceURI, 'circle');
@@ -164,7 +151,7 @@
     function pulse(node) {
       if (!node || !canAnimate()) return;
       pulseNode = node;
-      pulseUntil = time + 800;
+      pulseUntil = motionTime + 800;
     }
 
     function clearParticles() {
@@ -177,9 +164,9 @@
     }
 
     function drawParticles() {
-      const node = near || (time < pulseUntil ? pulseNode : null);
+      const node = near || (motionTime < pulseUntil ? pulseNode : null);
       if (!node) { clearParticles(); return; }
-      const gain = near ? Math.max(.16, 1 - near.distance / pointer.range) : (pulseUntil - time) / 800;
+      const gain = near ? Math.max(.16, 1 - near.distance / pointer.range) : (pulseUntil - motionTime) / 800;
       const neighbors = node.edges.slice(0, 7);
       particles.removeAttribute('visibility');
       for (const [index, dot] of dots.entries()) {
@@ -190,7 +177,7 @@
           continue;
         }
         // Balanced particles on an undirected association. They move in both directions.
-        const phase = (time / 1150 + (index >> 1) * .18) % 1;
+        const phase = (motionTime / 1150 + (index >> 1) * .18) % 1;
         const position = index % 2 ? 1 - phase : phase;
         dot.setAttribute('class', edge.line.classList.item(0));
         dot.setAttribute('visibility', 'visible');
@@ -234,7 +221,6 @@
         setTabStop(node);
         node.element.setAttribute('aria-pressed','true');
       }
-      picker.value = node ? String(node.id) : '';
       announcement.textContent = node
         ? `Selected ${node.name}. Neighbors: ${geneList(node)}.`
         : 'Gene selection cleared.';
@@ -285,14 +271,14 @@
       inputPoint = null;
     }
 
-    function draw(activeTime) {
-      time = activeTime;
+    function draw(elapsed, animatedTime) {
+      motionTime = animatedTime;
       updatePointer();
       const interval = pointer || drag ? 16 : 32;
-      if (time - paintedAt < interval) return;
-      const blend = 1 - Math.exp(-(time - paintedAt) / 125);
-      paintedAt = time;
-      const ramp = Math.min(1, time / 1000);
+      if (elapsed - paintedAt < interval) return;
+      const blend = 1 - Math.exp(-(elapsed - paintedAt) / 125);
+      paintedAt = elapsed;
+      const ramp = Math.min(1, motionTime / 1000);
       const changed = new Set();
       let nearest = null;
       const range = pointer?.range || 0;
@@ -308,10 +294,10 @@
         }
         const phase = node.id * 2.3999;
         const depth = 5.4 + node.id % 5;
-        const driftX = depth * (.72 * Math.sin(time / (1830 + node.id % 7 * 270) + phase) +
-          .28 * Math.sin(time / 5800 + node.baseY * .022));
-        const driftY = depth * (.68 * Math.sin(time / (2080 + node.id % 11 * 193) + phase * .72) +
-          .52 * Math.sin(time / 4450 + node.baseX * .018));
+        const driftX = depth * (.72 * Math.sin(motionTime / (1830 + node.id % 7 * 270) + phase) +
+          .28 * Math.sin(motionTime / 5800 + node.baseY * .022));
+        const driftY = depth * (.68 * Math.sin(motionTime / (2080 + node.id % 11 * 193) + phase * .72) +
+          .52 * Math.sin(motionTime / 4450 + node.baseX * .018));
         const proximity = pointer ? Math.max(0, 1 - distance / range) : 0;
         // Keep the center easy to hit and use a smooth, weak deformation nearby.
         const push = distance > .1 ? 23 * proximity * proximity * Math.min(1, distance / 25) / distance : 0;
@@ -476,7 +462,6 @@
       });
     }
 
-    picker.addEventListener('change', () => select(nodes.get(Number(picker.value)) || null));
     reset.addEventListener('click', () => {
       finishDrag(true);
       for (const node of ordered) {
@@ -485,8 +470,7 @@
         moveNode(node, node.startX, node.startY);
       }
       select(null);
-      setTabStop(ordered[0]);
-      picker.focus({preventScroll:true});
+      tabStop.element.focus({preventScroll:true});
       announcement.textContent = 'Network layout and selection reset.';
     });
     animate(svg, draw, () => {
@@ -504,22 +488,12 @@
     refresh();
   }
 
-  readPreference();
   const explorer = document.querySelector('[data-gene-network]');
   if (explorer && !explorer.hasAttribute('data-nx-ready')) initExplorer(explorer);
   document.querySelectorAll('[data-nx-ambient]').forEach(animateAmbient);
-  if (motionButton) motionButton.addEventListener('click', () => {
-    preference = paused ? 'playing' : 'paused';
-    try { localStorage.setItem(motionKey, preference); } catch {}
-    updateMotion();
-  });
   reducedMotion.addEventListener('change', updateMotion);
   document.addEventListener('visibilitychange', updateMotion);
   window.addEventListener('pagehide', () => { leaving = true; updateMotion(); });
-  window.addEventListener('pageshow', () => { leaving = false; readPreference(); updateMotion(); });
-  window.addEventListener('storage', event => { if (event.key === motionKey || event.key === null) {
-    readPreference();
-    updateMotion();
-  } });
+  window.addEventListener('pageshow', () => { leaving = false; updateMotion(); });
   updateMotion();
 })();
