@@ -1,4 +1,5 @@
 import {groups, repository, docsRepository, release, revision, packageUrl, softwareDoi} from './catalog.mjs';
+import {publication, publicationUrl} from './publication.mjs';
 import {renderNetworkFigure} from './network-figure.mjs';
 
 export const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -12,6 +13,7 @@ const symbols = {
   external: '<path d="M6 18 18 6M7 6h11v11"/>',
   expand: '<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>',
   book: '<path d="M3 5c3.3-.9 6 .1 9 1.6C15 5 17.7 4.1 21 5v13c-3.7-.6-6.2.3-9 2-2.8-1.7-5.3-2.6-9-2zM12 7v12"/>',
+  paper: '<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',
   list: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".65"/><circle cx="4" cy="12" r=".65"/><circle cx="4" cy="18" r=".65"/>',
   chevron: '<path d="m7 10 5 5 5-5"/>',
   terminal: '<path d="m4 7 5 5-5 5m8 0h7"/>',
@@ -34,9 +36,10 @@ export function brand() {
 
 function siteSections(id) {
   const links = [
-    ['Guides','workflow.html',!['index','case-studies','api-reference','cli-reference'].includes(id)],
+    ['Guides','workflow.html',!['index','case-studies','api-reference','cli-reference','citation'].includes(id)],
     ['Applications','case-studies.html',id === 'case-studies'],
-    ['Reference','api-reference.html', ['cli-reference','api-reference'].includes(id)]
+    ['Reference','api-reference.html', ['cli-reference','api-reference'].includes(id)],
+    ['Citation','citation.html',id === 'citation']
   ];
   return links.map(([label,href,current])=>`<a href="${href}"${current ? ' class="current-section"' : ''}>${label}</a>`).join('');
 }
@@ -56,7 +59,8 @@ export function nav(id) {
 const resources = [
   {name:'GitHub', detail:'Source code', href:repository, symbol:'<img src="assets/github-mark.svg" alt="" width="26" height="26">'},
   {name:'PyPI', detail:'Python package', href:packageUrl, symbol:'<img src="assets/pypi-mark.png" alt="" width="28" height="28">'},
-  {name:'Zenodo', detail:'Software DOI', href:'https://doi.org/'+softwareDoi, symbol:'<span class="doi-symbol" aria-hidden="true">doi</span>'}
+  {name:'Zenodo', detail:'Software DOI', href:'https://doi.org/'+softwareDoi, symbol:'<span class="doi-symbol" aria-hidden="true">doi</span>'},
+  {name:'Paper', detail:publication.journal, href:publicationUrl, symbol:icon('paper',26)}
 ];
 
 function resourceLinks(compact=false) {
@@ -69,7 +73,7 @@ export function figureViewer() {
 
 export function commonEnd(id) {
   const hasViewer=id==='index' || id==='workflow';
-  return `<footer class="site-footer"><div class="footer-inner"><div>${brand()}<span class="footer-edition">Documentation · v${release}</span></div><nav class="footer-resources" aria-label="Software resources">${resourceLinks(true)}</nav><a class="issue-link" href="${docsRepository}/issues">Documentation issues ${icon('external',14)}</a></div></footer>
+  return `<footer class="site-footer"><div class="footer-inner"><div>${brand()}<span class="footer-edition">Documentation · v${release}</span></div><nav class="footer-resources" aria-label="Research resources">${resourceLinks(true)}</nav><a class="issue-link" href="${docsRepository}/issues">Documentation issues ${icon('external',14)}</a></div></footer>
 <dialog id="search-dialog" aria-label="Search documentation"><div class="search-input-row">${icon('search',20)}<input type="search" id="doc-search" aria-label="Search pages, commands and parameters" placeholder="Search pages, commands and parameters" autocomplete="off"><button type="button" data-dismiss="search-dialog" aria-label="Close search">${icon('close')}</button></div><div class="search-body"><p id="search-status" role="status"></p><div id="search-results"></div></div></dialog>
 <dialog id="mobile-drawer" aria-label="Documentation menu"><div class="drawer-header"><strong>Documentation</strong><button type="button" data-dismiss="mobile-drawer" aria-label="Close menu">${icon('close')}</button></div><nav aria-label="All documentation pages">${nav(id)}</nav></dialog>
 ${hasViewer ? figureViewer() : ''}<script defer src="assets/site.js"></script><script defer src="assets/ambient-field.js"></script>${id==='index' ? '<script defer src="assets/network-explorer.js"></script>' : ''}`;

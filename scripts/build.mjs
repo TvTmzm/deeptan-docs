@@ -4,6 +4,7 @@ import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {createRequire} from 'node:module';
 import {groups, packageUrl, release, repository, revision} from './catalog.mjs';
+import {citationMarkdown, publication, publicationBibtex} from './publication.mjs';
 import {esc, icon, head, header, nav, commonEnd, homepage} from './ui.mjs';
 
 const require = createRequire(import.meta.url);
@@ -17,7 +18,7 @@ if (!['https:', 'http:'].includes(siteHome.protocol)) throw Error('DEEPTAN_SITE_
 if (!siteHome.pathname.endsWith('/')) siteHome.pathname += '/';
 const clean = html => html.replace(/<[^>]+>/g,' ').replace(/&(?:amp|quot|#39|lt|gt|nbsp);/g, x => ({'&amp;':'&','&quot;':'"','&#39;':"'",'&lt;':'<','&gt;':'>','&nbsp;':' '})[x]).replace(/\s+/g,' ').trim();
 const slug = title => title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
-const languages = {bash:'Shell',sh:'Shell',python:'Python',text:'Text',json:'JSON',yaml:'YAML',console:'Terminal'};
+const languages = {bash:'Shell',sh:'Shell',python:'Python',text:'Text',json:'JSON',yaml:'YAML',console:'Terminal',bibtex:'BibTeX'};
 const save = (name,body) => writeFile(path.join(out,name),body);
 
 function pageHtml(id,title,description,body) {
@@ -60,14 +61,16 @@ for (const [dir, names] of Object.entries(publicFiles)) {
 }
 const documents = new Map();
 await save('.nojekyll','');
+await save('deeptan.bib',publicationBibtex);
 const heroDescription = 'DeepTAN documentation. Prepare omics data, learn trait-associated gene networks, predict phenotypes and explore gene associations.';
 documents.set('index.html',pageHtml('index','Trait-associated gene networks',heroDescription,homepage()));
 searchIndex.push({page:'Overview',title:'DeepTAN documentation',url:'index.html',body:heroDescription});
-searchIndex.push({page:'Overview',title:'Research resources',url:'index.html#resources',body:'GitHub source code, PyPI Python package and Zenodo software DOI.'});
+searchIndex.push({page:'Overview',title:'Research resources',url:'index.html#resources',body:'GitHub source code, PyPI Python package, Zenodo software DOI and the '+publication.journal+' paper.'});
 searchIndex.push({page:'Overview',title:'DeepTAN architecture',url:'index.html#framework',body:'Original framework diagram, guidance graphs, graph representation, reconstruction and inference.'});
 for (const [position,page] of pages.entries()) {
   if (page.id==='index') continue;
-  const md = (await readFile(path.join(root,'content',page.id+'.md'),'utf8')).replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');
+  const source = page.id==='citation' ? citationMarkdown : await readFile(path.join(root,'content',page.id+'.md'),'utf8');
+  const md = source.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');
   let html = marked.parse(md,{gfm:true});
   const first = html.match(/^<h1>([\s\S]+?)<\/h1>\s*<p>([\s\S]+?)<\/p>\s*/);
   if (!first) throw Error('Expected an h1 and lead paragraph in '+page.id);

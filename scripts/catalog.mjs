@@ -9,7 +9,7 @@ export const groups = [
     ['training', 'Model training'], ['finetuning', 'Context-specific fine-tuning'], ['prediction', 'Prediction & embeddings'], ['networks', 'Gene network inference']
   ]},
   {title: 'Examples & reference', pages: [
-    ['case-studies', 'Case studies'], ['cli-reference', 'Command-line reference'], ['api-reference', 'Python API'], ['troubleshooting', 'Troubleshooting']
+    ['case-studies', 'Case studies'], ['cli-reference', 'Command-line reference'], ['api-reference', 'Python API'], ['troubleshooting', 'Troubleshooting'], ['citation', 'Citation']
   ]}
 ];
 export const repository = 'https://github.com/wangying608/deeptan';

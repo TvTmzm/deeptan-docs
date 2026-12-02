@@ -1,6 +1,6 @@
 # Application cases
 
-Start with the public Arabidopsis seedling file to explore gene co-detection. The next two cases show how the context-specific workflows address a cell population and a quantitative trait. Each case identifies the inputs it needs and the result it produces.
+Start with the public Arabidopsis seedling file to explore gene co-detection. The next two cases show how the context-specific workflows address a cell population and a quantitative trait. Each case identifies the inputs it needs and the result it produces. [Research article and citation](citation.html#research-article)
 
 ## Seedling co-detection graph
 

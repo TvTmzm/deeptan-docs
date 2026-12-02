@@ -2,6 +2,12 @@
 
 [Read the documentation](https://tvtmzm.github.io/deeptan-docs/) for [DeepTAN](https://github.com/wangying608/deeptan), a deep learning toolkit for trait-associated gene networks. The guides cover [deeptan-network 0.1.1](https://pypi.org/project/deeptan-network/0.1.1/) and [source revision 3d1c560](https://github.com/wangying608/deeptan/tree/3d1c56039aa602e19d929b433c7a701e09d4ab9e). The [versioned Zenodo record](https://doi.org/10.5281/zenodo.24622144) archives the software.
 
+## Citation
+
+Wang Y., Meng Z., Hu X., Wu C., Feng J., Li Z., and Miao Z. (2027). DeepTAN: A graph-based deep learning architecture for trait-aware gene network inference and functional gene prioritization. *Molecular Plant*. [10.1016/j.molp.2026.11.016](https://doi.org/10.1016/j.molp.2026.11.016)
+
+The [documentation citation page](https://tvtmzm.github.io/deeptan-docs/citation.html) provides BibTeX and the software archive DOI.
+
 ## Build and preview
 
 Use Node.js 22 or newer with npm. From this directory, run
@@ -17,6 +23,7 @@ Open `http://localhost:8000/`. The build generates static pages, a local search 
 ## Edit and publish
 
 - Edit the Markdown chapters in `content/`. Their IDs, ordering and reference software version are in `scripts/catalog.mjs`. Heading text determines section URLs.
+- Edit the article record in `scripts/publication.mjs` to update the website's paper link, citation page and downloadable BibTeX. Update this README if the recommended citation changes.
 - The homepage and shared layouts are in `scripts/ui.mjs`. Site-wide styles are in `assets/styles.css` with reading layouts in `assets/documentation.css`. The network illustrations are in `scripts/network-figure.mjs`. The shared motion controller and styles are in `assets/`.
 - For a new public download or figure, record the source and how it was generated, then add its filename to `publicFiles` in `scripts/build.mjs`. Keep working data outside the website repository. The downloadable practice dataset can be regenerated with `examples/make_demo_inputs.py`.
 - Preview changes and merge to `main` in [the documentation repository](https://github.com/TvTmzm/deeptan-docs). The [Publish documentation workflow](https://github.com/TvTmzm/deeptan-docs/actions/workflows/pages.yml) builds and publishes `dist/` at the existing Pages address. In **Settings → Pages**, the deployment source is **GitHub Actions**.

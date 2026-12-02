@@ -1,6 +1,6 @@
 # The DeepTAN workflow
 
-DeepTAN models trait-associated networks (TANs) by treating each sample’s measured molecular features as a graph. A shared encoder supports both molecular feature reconstruction and prediction of a sample label or quantitative phenotype. An additional analysis of learned gene representations yields a context-specific association network. [Framework and software](https://github.com/wangying608/deeptan/tree/3d1c56039aa602e19d929b433c7a701e09d4ab9e)
+DeepTAN models trait-associated networks (TANs) by treating each sample’s measured molecular features as a graph. A shared encoder supports both molecular feature reconstruction and prediction of a sample label or quantitative phenotype. An additional analysis of learned gene representations yields a context-specific association network. [Research article and citation](citation.html#research-article) · [Framework and software](https://github.com/wangying608/deeptan/tree/3d1c56039aa602e19d929b433c7a701e09d4ab9e)
 
 ## From a biological question to a model
 
