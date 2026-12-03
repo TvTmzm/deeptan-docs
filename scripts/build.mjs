@@ -5,7 +5,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {createRequire} from 'node:module';
 import {groups, packageUrl, release, repository, revision} from './catalog.mjs';
 import {citationMarkdown, publication, publicationBibtex} from './publication.mjs';
-import {esc, icon, head, header, nav, commonEnd, homepage} from './ui.mjs';
+import {esc, icon, head, header, nav, commonEnd, homepage, homepageTitle} from './ui.mjs';
 
 const require = createRequire(import.meta.url);
 const {marked} = await import(pathToFileURL(require.resolve('marked')).href);
@@ -62,9 +62,9 @@ for (const [dir, names] of Object.entries(publicFiles)) {
 const documents = new Map();
 await save('.nojekyll','');
 await save('deeptan.bib',publicationBibtex);
-const heroDescription = 'DeepTAN documentation. Prepare omics data, learn trait-associated gene networks, predict phenotypes and explore gene associations.';
-documents.set('index.html',pageHtml('index','Trait-associated gene networks',heroDescription,homepage()));
-searchIndex.push({page:'Overview',title:'DeepTAN documentation',url:'index.html',body:heroDescription});
+const heroDescription = 'DeepTAN documentation. Prepare omics data, infer trait-aware gene networks, predict phenotypes and explore gene associations.';
+documents.set('index.html',pageHtml('index',homepageTitle,heroDescription,homepage()));
+searchIndex.push({page:'Overview',title:homepageTitle,url:'index.html',body:heroDescription});
 searchIndex.push({page:'Overview',title:'Research resources',url:'index.html#resources',body:'GitHub source code, PyPI Python package, Zenodo software DOI and the '+publication.journal+' paper.'});
 searchIndex.push({page:'Overview',title:'DeepTAN architecture',url:'index.html#framework',body:'Original framework diagram, guidance graphs, graph representation, reconstruction and inference.'});
 for (const [position,page] of pages.entries()) {

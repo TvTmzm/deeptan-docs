@@ -105,10 +105,14 @@ function guideShelf() {
 <div class="shelf-columns">${sections.map(([title,links],i)=>`<div class="shelf-group tone-${i}"><h3>${title}</h3><ul>${links.map(([label,href])=>`<li><a href="${href}.html">${label} ${icon('right',16)}</a></li>`).join('')}</ul></div>`).join('')}</div></section>`;
 }
 
+const heroTitleLead = 'Trait-Aware';
+const heroTitleSubject = 'gene networks';
+export const homepageTitle = `${heroTitleLead} ${heroTitleSubject}`;
+
 export function homepage() {
   return `<main id="main"><section class="hero" aria-labelledby="hero-heading"><div class="hero-inner shell"><div class="hero-copy">
 <a class="release-line" href="${packageUrl}${release}/" aria-label="DeepTAN release ${release} on PyPI">DeepTAN v${release}</a>
-<h1 id="hero-heading">Trait-associated<br><em>gene networks</em></h1>
+<h1 id="hero-heading">${heroTitleLead}<br> <em>${heroTitleSubject}</em></h1>
 <p>DeepTAN learns from multi-omics data to reconstruct molecular profiles, predict phenotypes and infer context-specific gene associations.</p>
 <div class="hero-actions"><a class="button primary" href="quickstart.html">Quick start ${icon('right')}</a><a class="button secondary" href="installation.html">Installation</a></div></div>
 <div class="hero-network">${renderNetworkFigure()}</div></div></section>
